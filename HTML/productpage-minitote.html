@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" class="mini-tote-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the Marvin Studio Mini Tote, a clear carry tote for two of your favourite photo booth portraits.">
+  <title>Mini Tote | Marvin Studio</title>
+  <link rel="stylesheet" href="../CSS/home.css?v=60">
+  <link rel="stylesheet" href="../CSS/scrollbars.css">
+  <script src="../Javascript/booking-audio.js?v=5" data-booking-booth defer></script>
+  <script src="../Javascript/site-footer.js" defer></script>
+  <style>
+    .mini-tote-page {
+      --page-gutter: clamp(12px, 3vw, 32px);
+    }
+
+    .mini-tote-header {
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(10px, 2vw, 20px) var(--page-gutter) 0;
+    }
+
+    .mini-tote-header .home-menu {
+      position: relative;
+      inset: auto;
+      flex: none;
+    }
+
+    .mini-tote-header .home-menu summary span {
+      width: clamp(24px, 6.5vw, 28px);
+      height: 2.5px;
+    }
+
+    .mini-tote-page main {
+      max-width: none;
+      padding-block-end: clamp(36px, 7vw, 72px);
+    }
+
+    .mini-tote-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .mini-tote-hero-image {
+      overflow: hidden;
+    }
+
+    .mini-tote-hero-image > .mini-tote-photo {
+      /* Show the central 1089px of the 1199px image at its natural proportions. */
+      width: calc(100% * 1199 / 1089);
+      margin-inline-start: calc(-100% * 55 / 1089);
+    }
+
+    .mini-tote-intro {
+      margin: clamp(10px, 3vw, 18px) var(--page-gutter) 0;
+      text-align: center;
+    }
+
+    .mini-tote-intro h1 {
+      margin: 0 0 .25em;
+      font-size: clamp(2.25rem, calc(1.5rem + 3.1vw), 3.75rem);
+    }
+
+    .mini-tote-intro p {
+      max-width: 54ch;
+      margin: 0 auto;
+      font-size: clamp(1rem, calc(.95rem + .45vw), 1.25rem);
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+
+    .mini-tote-features {
+      display: grid;
+      gap: clamp(16px, 4vw, 32px);
+      margin-block: clamp(20px, 5vw, 48px);
+    }
+
+    .mini-tote-page .booking-prints {
+      width: calc(100% - 2 * var(--page-gutter));
+    }
+
+    .mini-tote-page .site-footer {
+      padding-inline: var(--page-gutter);
+    }
+
+    .mini-tote-page .site-footer-inner {
+      max-width: none;
+    }
+  </style>
+</head>
+<body class="home">
+  <header class="home-header mini-tote-header">
+    <a class="home-logo" href="home.html" aria-label="Marvin Studio home">
+      <img src="../assets/universal/marvin-logo-lossless.webp" alt="Marvin Studio" width="1788" height="648">
+    </a>
+    <details class="home-menu">
+      <summary aria-label="Navigation menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </summary>
+      <nav aria-label="Main navigation">
+        <a href="home.html">Home</a>
+        <a href="home.html#photo-formats-title">Photo Formats</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </details>
+  </header>
+
+  <main>
+    <section class="mini-tote-hero" aria-labelledby="mini-tote-title">
+      <div class="mini-tote-hero-image">
+        <img class="mini-tote-photo" src="../assets/product-section/mini-tote-hero.png" alt="A model holding the clear Mini Tote with two portraits in front of oversized ELEGANT lettering" width="1199" height="1312" fetchpriority="high">
+      </div>
+      <div class="mini-tote-intro product-intro-rule">
+        <h1 class="product-heading" id="mini-tote-title">Meet the Mini Tote.</h1>
+        <p>A charming twist on the classic photobooth print, turning your favourite memories into a cute little accessory.</p>
+      </div>
+    </section>
+
+    <div class="mini-tote-features">
+      <img class="mini-tote-photo" src="../assets/product-section/mini-tote-carry.png" alt="A model carrying the Mini Tote. A little tote of happiness. Filled with smiles, laughter, and favourite memories. A charming keepsake made to be carried and cherished." width="1122" height="1402" loading="lazy" decoding="async">
+      <img class="mini-tote-photo" src="../assets/product-section/mini-tote-display.png" alt="The Mini Tote hanging from a black wall hook. A charming little addition. Add a touch of personality to your space with a cute keepsake that’s effortlessly hung and lovely to display." width="1024" height="1536" loading="lazy" decoding="async">
+    </div>
+
+    <section class="booking-prints" id="booking" aria-labelledby="booking-heading">
+      <h2 class="booking-heading" id="booking-heading">Book us</h2>
+      <span class="booking-midpoint" aria-hidden="true"></span>
+      <div class="print-slot">
+        <a class="booking-print booking-session-link" href="book-session.html">
+          <img src="../assets/universal/print-session.png" alt="">
+          <span>Book a<br>Session</span><span class="booking-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="print-slot">
+        <a class="booking-print" href="book-event.html">
+          <img src="../assets/universal/print-event.png" alt="">
+          <span>Book an<br>Event</span><span class="booking-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <marvin-footer id="contact"></marvin-footer>
+
+</body>
+</html>
