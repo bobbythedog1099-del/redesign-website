@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en" class="xl-product-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XL Strip | Marvin Studio</title>
+  <link rel="stylesheet" href="../CSS/home.css?v=59">
+  <script src="../Javascript/booking-audio.js?v=5" data-booking-booth defer></script>
+  <script src="../Javascript/site-footer.js" defer></script>
+  <script src="../Javascript/xl-display.js" defer></script>
+  <style>
+    .xl-product-page {
+      --xl-copy-scale: 1.1;
+      --xl-copy-start: 5%;
+      --xl-copy-end: 2.5%;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+    }
+
+    .xl-hero-header {
+      align-items: center;
+      justify-content: space-between;
+      max-width: 960px;
+      margin-inline: auto;
+      padding: clamp(10px, 2vw, 20px) clamp(18px, 5vw, 48px) 0;
+    }
+
+    .xl-hero-header .home-menu {
+      position: relative;
+      inset: auto;
+      flex: none;
+    }
+
+    .xl-hero-header .home-menu summary span {
+      width: clamp(24px, 6.5vw, 28px);
+      height: 2.5px;
+    }
+
+    .xl-hero-header .home-logo {
+      min-width: 0;
+    }
+
+    .xl-hero-header .home-logo img {
+      max-width: 100%;
+    }
+
+    .xl-product-page .home main {
+      max-width: none;
+      padding-block-end: clamp(36px, 7vw, 72px);
+    }
+
+    .xl-hero {
+      --hero-gutter: 15px;
+      overflow-x: clip;
+    }
+
+    .xl-hero-image {
+      display: block;
+      /* The lettering spans the central 1014px of the 1122px source. */
+      width: calc((100% - 2 * var(--hero-gutter)) * 1122 / 1014);
+      height: auto;
+      margin-inline-start: 50%;
+      transform: translateX(-50%);
+      object-fit: contain;
+    }
+
+    .xl-hero-copy {
+      position: relative;
+      z-index: 1;
+      margin: clamp(10px, 3vw, 18px) var(--hero-gutter) 0;
+      text-align: center;
+    }
+
+    .xl-hero-copy h1 {
+      margin: 0 0 .25em;
+    }
+
+    .xl-hero-copy p {
+      max-width: 448px;
+      margin: 0 auto;
+      font-size: calc(var(--xl-copy-scale) * clamp(1.125rem, calc(1.05rem + .32vw), 1.25rem));
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+
+    .xl-hero-copy.product-intro-rule::after {
+      margin-inline: calc(45px - var(--hero-gutter));
+    }
+
+    .xl-finish-copy h2,
+    .xl-made-copy h2,
+    .xl-centered-copy h2,
+    .xl-hang-copy h2 {
+      font-weight: 900;
+      letter-spacing: -.055em;
+      line-height: 1;
+    }
+
+    .xl-finish-copy h2::after,
+    .xl-made-copy h2::after,
+    .xl-centered-copy h2::after,
+    .xl-hang-copy h2::after {
+      display: block;
+      width: 3.25rem;
+      height: 3px;
+      margin-top: .85rem;
+      background: #ffcd28;
+      content: "";
+    }
+
+    .xl-made {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: min(100%, 640px);
+      margin: 0 auto;
+      overflow: hidden;
+      container-type: inline-size;
+      background: #fff;
+    }
+
+    .xl-made-image,
+    .xl-made-copy {
+      grid-area: 1 / 1;
+    }
+
+    .xl-made-image {
+      display: block;
+      align-self: end;
+      width: 100%;
+      height: auto;
+      transform: translateX(-25%);
+      mask-image: linear-gradient(to right, #000 94%, transparent);
+    }
+
+    .xl-made-copy {
+      --feature-type-unit: 1cqi;
+      z-index: 1;
+      align-self: start;
+      justify-self: end;
+      width: 47%;
+      margin: clamp(1.75rem, 11cqi, 4.5rem) var(--xl-copy-end) 1.5rem 0;
+    }
+
+    .xl-made-copy h2,
+    .xl-finish-copy h2,
+    .xl-centered-copy h2 {
+      margin: 0 0 clamp(.65rem, calc(3.2 * var(--feature-type-unit)), 1.25rem);
+      font-size: clamp(1.75rem, calc(10.5 * var(--feature-type-unit)), 4.25rem);
+      line-height: .96;
+    }
+
+    .xl-made-copy h2::after,
+    .xl-finish-copy h2::after,
+    .xl-centered-copy h2::after {
+      width: calc(17 * var(--feature-type-unit));
+      height: clamp(3px, var(--feature-type-unit), 6px);
+      margin-top: clamp(.5rem, calc(2.4 * var(--feature-type-unit)), 1rem);
+    }
+
+    .xl-made-copy p {
+      max-width: 26ch;
+    }
+
+    .xl-made-copy p,
+    .xl-finish-copy p,
+    .xl-centered-copy p {
+      margin: 0;
+      font-size: clamp(1rem, calc(3.9 * var(--feature-type-unit)), 1.5rem);
+      line-height: 1.15;
+    }
+
+    .xl-moments,
+    .xl-finish,
+    .xl-hang {
+      position: relative;
+      z-index: 0;
+      display: grid;
+      width: min(100%, 640px);
+      margin-inline: auto;
+      container-type: inline-size;
+      background: #fff;
+    }
+
+    .xl-moments {
+      z-index: 1;
+      width: 100%;
+    }
+
+    .xl-finish-image,
+    .xl-finish-copy,
+    .xl-hang-image,
+    .xl-hang-copy {
+      grid-area: 1 / 1;
+    }
+
+    .xl-finish-image,
+    .xl-hang-image {
+      display: block;
+      align-self: end;
+      width: 100%;
+      height: auto;
+    }
+
+    .xl-moments-visual {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    .xl-moments-image {
+      /* The models span 574px of the 1024px source, with a small edge allowance. */
+      --photo-unit: calc(100cqi / 574);
+      display: block;
+      justify-self: center;
+      width: calc(1024 * var(--photo-unit));
+      height: auto;
+      margin-block: calc(-555 * var(--photo-unit)) calc(-36 * var(--photo-unit));
+      transform: translateX(calc(-3 * var(--photo-unit)));
+    }
+
+    .xl-centered-copy,
+    .xl-finish-copy,
+    .xl-hang-copy {
+      z-index: 1;
+      align-self: start;
+    }
+
+    .xl-centered-copy {
+      --feature-type-unit: min(1cqi, 6.4px);
+      justify-self: center;
+      width: min(100%, 640px);
+      text-align: center;
+    }
+
+    .xl-centered-copy h2 {
+      width: 80%;
+      margin-inline: auto;
+    }
+
+    .xl-centered-copy h2::after {
+      width: calc(26 * var(--feature-type-unit));
+      margin-inline: auto;
+    }
+
+    .xl-centered-copy p {
+      margin-inline: var(--xl-copy-start) var(--xl-copy-end);
+      text-align: justify;
+      text-align-last: center;
+    }
+
+    .xl-hang-copy h2 {
+      margin: 0 0 clamp(.65rem, 2.6cqi, 1rem);
+      font-size: clamp(1.75rem, 10cqi, 4rem);
+      line-height: .94;
+    }
+
+    .xl-hang-copy h2::after {
+      height: clamp(3px, 1.15cqi, 7px);
+      margin-top: clamp(.5rem, 2.75cqi, 1.15rem);
+    }
+
+    .xl-hang-copy p {
+      margin: 0;
+      font-size: clamp(1rem, 3.65vw, 1.5rem);
+      line-height: 1.2;
+    }
+
+    .xl-finish {
+      --finish-copy-width: 640px;
+      --finish-photo-offset: clamp(-48px, -8vw, -24px);
+      width: 100%;
+      grid-template-columns: 1fr min(100%, var(--finish-copy-width)) 1fr;
+      margin-block-end: var(--finish-photo-offset);
+    }
+
+    .xl-finish-image {
+      grid-column: 1 / -1;
+      transform: translate(clamp(12px, 4cqi, 24px), var(--finish-photo-offset));
+    }
+
+    .xl-finish-copy {
+      --feature-type-unit: min(1cqi, var(--finish-copy-width) / 100);
+      grid-column: 2;
+      margin-block: calc(44cqi + var(--finish-photo-offset)) calc(.5rem - var(--finish-photo-offset));
+      margin-inline: var(--xl-copy-start) 7.5%;
+    }
+
+    .xl-finish-copy p {
+      max-width: max(8rem, calc(38 * var(--feature-type-unit)));
+    }
+
+    .xl-hang {
+      grid-template-columns: minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    .xl-hang-image {
+      justify-self: center;
+      width: 150%;
+      margin-block-start: -70cqi;
+      margin-block-end: -22cqi;
+      transform: translateX(-6%);
+    }
+
+    .xl-hang-copy {
+      margin-inline: 6.25%;
+      /* Keep the copy in the clear upper-left area as it wraps. */
+      margin-block-end: calc(76% + .5rem);
+    }
+
+    .xl-hang-copy h2::after {
+      width: 22cqi;
+    }
+
+    .xl-hang-copy p {
+      max-width: 49cqi;
+    }
+
+    .xl-display-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      container-type: inline-size;
+      padding-block-start: clamp(18px, 4vw, 32px);
+    }
+
+    .xl-display-section h2 {
+      width: auto;
+      margin-inline: var(--xl-copy-end);
+      text-wrap: balance;
+    }
+
+    .xl-display {
+      width: min(calc(100% - clamp(24px, 6vw, 48px)), 640px);
+      margin: clamp(18px, 4vw, 32px) auto clamp(44px, 10vw, 72px);
+    }
+
+    .xl-display img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: var(--frame-inner-radius);
+    }
+
+    .xl-display-toggle {
+      position: absolute;
+      z-index: 1;
+      inset: auto 1rem 1rem auto;
+      min-height: 44px;
+      padding: .6rem .9rem;
+      border: 1px solid #15110e;
+      border-radius: 999px;
+      background: #fff;
+      color: #15110e;
+      font: 700 .875rem/1.2 Arial, sans-serif;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="home">
+  <header class="home-header xl-hero-header">
+    <a class="home-logo" href="home.html" aria-label="Marvin Studio home">
+      <img src="../assets/universal/marvin-logo-lossless.webp" alt="Marvin Studio" width="1788" height="648">
+    </a>
+    <details class="home-menu">
+      <summary aria-label="Navigation menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </summary>
+      <nav aria-label="Main navigation">
+        <a href="home.html">Home</a>
+        <a href="home.html#photo-formats-title">Photo Formats</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </details>
+  </header>
+
+  <main>
+    <section class="xl-hero" aria-labelledby="xl-hero-title">
+      <img class="xl-hero-image" src="../assets/product-section/hero-xlstrip.png" alt="A model holding the XL Strip in front of oversized ICONIC lettering" width="1122" height="1402" fetchpriority="high">
+      <div class="xl-hero-copy product-intro-rule">
+        <h1 class="product-heading" id="xl-hero-title">Meet the XL Strip.</h1>
+        <p>Oversized, customisable, and <strong>impossible to miss</strong>. Frame your favourite moments and carry an iconic statement wherever you go.</p>
+      </div>
+    </section>
+
+    <section class="xl-made" aria-labelledby="xl-made-title">
+      <img class="xl-made-image" src="../assets/product-section/made-to-be-seen-white.png" alt="A model carrying the XL Strip tote with four portrait prints" width="1024" height="1536" loading="lazy" decoding="async">
+      <div class="xl-made-copy">
+        <h2 id="xl-made-title">Made to<br>be seen.</h2>
+        <p>More than a photo strips it’s part of your look. Designed to stand out, the XL Strip turns your favourite moments into a statement you can take anywhere.</p>
+      </div>
+    </section>
+
+    <section class="xl-finish" aria-labelledby="xl-finish-title">
+      <img class="xl-finish-image" src="../assets/product-section/finished-with-intention-white.png" alt="Close-up of the clear XL Strip tote, loop handles, and snap closure" width="1024" height="1536" loading="lazy" decoding="async">
+      <div class="xl-finish-copy">
+        <h2 id="xl-finish-title">Finished with<br>intention.</h2>
+        <p>A premium finish, down to the details. Our durable PVC tote features a refined matte surface that gives your XL Strip a look as distinctive as the moments inside.</p>
+      </div>
+    </section>
+
+    <section class="xl-moments" aria-labelledby="xl-moments-title">
+      <div class="xl-centered-copy">
+        <h2 id="xl-moments-title">Some moments<br>deserve XL.</h2>
+        <p>For the people who mean the most, make your moments together impossible to forget. The XL Strip turns them into a larger-than-life keepsake you’ll love looking back on, again and again.</p>
+      </div>
+      <div class="xl-moments-visual">
+        <img class="xl-moments-image" src="../assets/product-section/some-moment-desserve-xl2.png" alt="Two friends holding an XL Strip tote with four photos of their moments together" width="1024" height="1536" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <section class="xl-hang" aria-labelledby="xl-hang-title">
+      <img class="xl-hang-image" src="../assets/product-section/hangon-to-themoment-white.png" alt="An XL Strip tote hanging from its black stick-on hook" width="887" height="1774" loading="lazy" decoding="async">
+      <div class="xl-hang-copy">
+        <h2 id="xl-hang-title">Hang on to<br>the moment.</h2>
+        <p>Your favourite moments deserve to be seen. Every XL Strip comes with a stick-on hook, ready to hang on a smooth surface—<wbr>no drilling needed.</p>
+      </div>
+    </section>
+
+    <section class="xl-display-section" aria-labelledby="xl-display-title">
+      <div class="xl-centered-copy">
+        <h2 id="xl-display-title">Display it your way</h2>
+        <p>Make any space a little more personal. From your wardrobe to your workspace, the XL Strip keeps your favourite moments on display</p>
+      </div>
+      <div class="xl-display white-frame">
+        <img src="../assets/product-section/displayxl-animation/web/1.jpg" width="720" height="1280" alt="A four-photo XL Strip hanging from a wall hook" loading="lazy" decoding="async">
+        <button class="xl-display-toggle" type="button" hidden>Play animation</button>
+      </div>
+    </section>
+
+    <section class="booking-prints" id="booking" aria-labelledby="booking-heading">
+      <h2 class="booking-heading" id="booking-heading">Book us</h2>
+      <span class="booking-midpoint" aria-hidden="true"></span>
+      <div class="print-slot">
+        <a class="booking-print booking-session-link" href="book-session.html">
+          <img src="../assets/universal/print-session.png" alt="">
+          <span>Book a<br>Session</span><span class="booking-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="print-slot">
+        <a class="booking-print" href="book-event.html">
+          <img src="../assets/universal/print-event.png" alt="">
+          <span>Book an<br>Event</span><span class="booking-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <marvin-footer id="contact"></marvin-footer>
+
+</body>
+</html>
