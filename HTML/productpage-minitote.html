@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Meet the Marvin Studio Mini Tote, a clear carry tote for two of your favourite photo booth portraits.">
   <title>Mini Tote | Marvin Studio</title>
-  <link rel="stylesheet" href="../CSS/home.css?v=60">
+  <link rel="stylesheet" href="../CSS/home.css?v=65">
   <link rel="stylesheet" href="../CSS/scrollbars.css">
   <script src="../Javascript/booking-audio.js?v=5" data-booking-booth defer></script>
   <script src="../Javascript/site-footer.js" defer></script>
@@ -16,14 +16,7 @@
 
     .mini-tote-header {
       align-items: center;
-      justify-content: space-between;
       padding: clamp(10px, 2vw, 20px) var(--page-gutter) 0;
-    }
-
-    .mini-tote-header .home-menu {
-      position: relative;
-      inset: auto;
-      flex: none;
     }
 
     .mini-tote-header .home-menu summary span {
@@ -59,7 +52,8 @@
 
     .mini-tote-intro h1 {
       margin: 0 0 .25em;
-      font-size: clamp(2.25rem, calc(1.5rem + 3.1vw), 3.75rem);
+      font-size: clamp(1.9rem, calc(1.15rem + 4.4vw), 3.75rem);
+      text-wrap: balance;
     }
 
     .mini-tote-intro p {
@@ -72,8 +66,71 @@
 
     .mini-tote-features {
       display: grid;
-      gap: clamp(16px, 4vw, 32px);
+      gap: clamp(24px, 5vw, 56px);
       margin-block: clamp(20px, 5vw, 48px);
+    }
+
+    .mini-tote-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .mini-tote-feature-copy {
+      width: min(100%, 39rem);
+      margin-inline: auto;
+      padding: clamp(1rem, 4vw, 3.5rem) clamp(1rem, 5vw, 4rem);
+      text-align: center;
+    }
+
+    .mini-tote-feature h2 {
+      margin: 0 0 .5em;
+      font-size: clamp(1.9rem, calc(1.3rem + 2.6vw), 4rem);
+      letter-spacing: -.045em;
+      line-height: 1.05;
+      hyphens: auto;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .mini-tote-feature--display h2 {
+      font-family: Georgia, serif;
+    }
+
+    .mini-tote-feature h2::after {
+      width: clamp(3.5rem, 12vw, 6rem);
+      height: 4px;
+      margin-inline: auto;
+    }
+
+    .mini-tote-feature p {
+      margin: 0;
+      font-size: clamp(1rem, calc(.93rem + .5vw), 1.375rem);
+      line-height: 1.5;
+    }
+
+    @media (min-width: 48rem) {
+      .mini-tote-feature {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mini-tote-feature-copy {
+        text-align: start;
+      }
+
+      .mini-tote-feature h2::after {
+        margin-inline: 0;
+      }
+
+      .mini-tote-feature--carry .mini-tote-photo {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .mini-tote-feature--carry .mini-tote-feature-copy {
+        grid-column: 2;
+        grid-row: 1;
+      }
     }
 
     .mini-tote-page .booking-prints {
@@ -121,8 +178,21 @@
     </section>
 
     <div class="mini-tote-features">
-      <img class="mini-tote-photo" src="../assets/product-section/mini-tote-carry.png" alt="A model carrying the Mini Tote. A little tote of happiness. Filled with smiles, laughter, and favourite memories. A charming keepsake made to be carried and cherished." width="1122" height="1402" loading="lazy" decoding="async">
-      <img class="mini-tote-photo" src="../assets/product-section/mini-tote-display.png" alt="The Mini Tote hanging from a black wall hook. A charming little addition. Add a touch of personality to your space with a cute keepsake that’s effortlessly hung and lovely to display." width="1024" height="1536" loading="lazy" decoding="async">
+      <section class="mini-tote-feature mini-tote-feature--carry" aria-labelledby="mini-tote-carry-title">
+        <div class="mini-tote-feature-copy">
+          <h2 class="product-intro-rule" id="mini-tote-carry-title">A little tote of happiness.</h2>
+          <p>Filled with smiles, laughter, and favourite memories. A charming keepsake made to be carried and cherished.</p>
+        </div>
+        <img class="mini-tote-photo" src="../assets/product-section/mini-tote-carry-photo.png" alt="A model carrying the clear Mini Tote" width="1122" height="1402" loading="lazy" decoding="async">
+      </section>
+
+      <section class="mini-tote-feature mini-tote-feature--display" aria-labelledby="mini-tote-display-title">
+        <div class="mini-tote-feature-copy">
+          <h2 class="product-intro-rule" id="mini-tote-display-title">A charming little addition.</h2>
+          <p>Add a touch of personality to your space with a cute keepsake that’s effortlessly hung and lovely to display.</p>
+        </div>
+        <img class="mini-tote-photo" src="../assets/product-section/mini-tote-display-photo.png" alt="The Mini Tote hanging from a black wall hook" width="1024" height="1536" loading="lazy" decoding="async">
+      </section>
     </div>
 
     <section class="booking-prints" id="booking" aria-labelledby="booking-heading">

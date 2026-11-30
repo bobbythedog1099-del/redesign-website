@@ -10,9 +10,14 @@ body {
 }
 
 .hero {
-  --first-screen: 100svh;
+  --first-screen: 100vh;
+  --intro-gutter: clamp(1.125rem, 5.7vw, 5rem);
+  --cue-inset: clamp(1.75rem, 6vh, 4rem);
+  --collage-fade-start: clamp(105px, 20vw, 190px);
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
   min-height: var(--first-screen);
   touch-action: pinch-zoom;
   -webkit-touch-callout: none;
@@ -20,12 +25,23 @@ body {
   user-select: none;
 }
 
+@supports (height: 100svh) {
+  .hero {
+    --first-screen: 100svh;
+    --cue-inset: clamp(1.75rem, 6svh, 4rem);
+  }
+}
+
 .hero-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: clamp(22px, 4vw, 48px) clamp(18px, 5.7vw, 80px);
+  --header-inset: clamp(1.375rem, 4vw, 3rem);
+  --wordmark-width: clamp(100px, 32vw, 320px);
+  display: grid;
+  grid-template-columns: minmax(0, var(--wordmark-width)) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.625rem, 4vw, 1rem);
+  padding-block: max(var(--header-inset), env(safe-area-inset-top, 0px)) var(--header-inset);
+  padding-inline: max(var(--intro-gutter), env(safe-area-inset-left, 0px))
+    max(var(--intro-gutter), env(safe-area-inset-right, 0px));
 }
 
 .wordmark {
@@ -34,16 +50,17 @@ body {
 
 .wordmark img {
   display: block;
-  width: clamp(100px, 32vw, 320px);
+  width: 100%;
   height: auto;
 }
 
 .tagline {
   margin: .55em 0 0;
-  font-size: clamp(.62rem, 2.85vw, 1.55rem);
+  font-size: clamp(.75rem, calc(.4rem + 1.7vw), 1.55rem);
   font-weight: 800;
   line-height: 1.35;
   letter-spacing: .065em;
+  overflow-wrap: anywhere;
   text-align: right;
   text-transform: uppercase;
 }
@@ -125,7 +142,7 @@ body {
   background: linear-gradient(
     to bottom,
     #fff 0,
-    #fff clamp(105px, 20vw, 190px),
+    #fff var(--collage-fade-start),
     rgb(255 255 255 / .64) calc(var(--first-screen) * .36),
     transparent calc(var(--first-screen) * .61),
     rgb(255 255 255 / .24) 100%
@@ -134,19 +151,23 @@ body {
 }
 
 .hold-cue {
-  position: absolute;
-  bottom: clamp(28px, 6svh, 64px);
-  left: 50%;
-  transform: translateX(-50%);
+  align-self: center;
+  display: grid;
+  align-content: center;
+  box-sizing: border-box;
+  max-width: calc(100% - 2 * var(--intro-gutter));
+  min-height: 2.75rem;
+  margin-block: auto max(var(--cue-inset), env(safe-area-inset-bottom, 0px));
   padding: .45em .3em;
   color: inherit;
   font-size: clamp(1rem, 4vw, 1.35rem);
   font-weight: 800;
   letter-spacing: .14em;
+  overflow-wrap: anywhere;
+  text-align: center;
   text-decoration: none;
   text-shadow: 0 1px 3px #ffff, 0 0 10px #fff;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .hold-cue:focus-visible {
@@ -168,6 +189,17 @@ body {
 @keyframes hold-cue-blink {
   from { opacity: 1; }
   to { opacity: .4; }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .hero {
+    --collage-fade-start: min(7.75rem, 30vh);
+  }
+
+  .hero-header {
+    --header-inset: clamp(.75rem, 4vh, 1.25rem);
+    --wordmark-width: clamp(7rem, 24vw, 13rem);
+  }
 }
 
 @media (min-width: 1000px) {

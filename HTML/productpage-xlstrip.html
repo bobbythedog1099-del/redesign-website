@@ -4,45 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>XL Strip | Marvin Studio</title>
-  <link rel="stylesheet" href="../CSS/home.css?v=59">
+  <link rel="stylesheet" href="../CSS/home.css?v=65">
   <link rel="stylesheet" href="../CSS/scrollbars.css">
   <script src="../Javascript/booking-audio.js?v=5" data-booking-booth defer></script>
   <script src="../Javascript/site-footer.js" defer></script>
   <script src="../Javascript/xl-display.js" defer></script>
   <style>
     .xl-product-page {
-      --xl-copy-scale: 1.1;
-      --xl-copy-start: 5%;
-      --xl-copy-end: 2.5%;
-      overflow-x: hidden;
+      --xl-copy-gutter: clamp(.875rem, 4vw, 2rem);
+      --xl-feature-unit: min(1vw, 6.4px);
       overscroll-behavior-x: none;
     }
 
     .xl-hero-header {
       align-items: center;
-      justify-content: space-between;
       max-width: 960px;
       margin-inline: auto;
       padding: clamp(10px, 2vw, 20px) clamp(18px, 5vw, 48px) 0;
     }
 
-    .xl-hero-header .home-menu {
-      position: relative;
-      inset: auto;
-      flex: none;
-    }
-
     .xl-hero-header .home-menu summary span {
       width: clamp(24px, 6.5vw, 28px);
       height: 2.5px;
-    }
-
-    .xl-hero-header .home-logo {
-      min-width: 0;
-    }
-
-    .xl-hero-header .home-logo img {
-      max-width: 100%;
     }
 
     .xl-product-page .home main {
@@ -51,8 +34,8 @@
     }
 
     .xl-hero {
-      --hero-gutter: 15px;
-      overflow-x: clip;
+      --hero-gutter: clamp(12px, 3.75vw, 24px);
+      overflow: hidden;
     }
 
     .xl-hero-image {
@@ -74,39 +57,20 @@
 
     .xl-hero-copy h1 {
       margin: 0 0 .25em;
+      font-size: clamp(2rem, calc(1.3rem + 3.6vw), 4.4rem);
+      text-wrap: balance;
     }
 
     .xl-hero-copy p {
-      max-width: 448px;
+      max-width: 44ch;
       margin: 0 auto;
-      font-size: calc(var(--xl-copy-scale) * clamp(1.125rem, calc(1.05rem + .32vw), 1.25rem));
+      font-size: clamp(1rem, calc(.9rem + .65vw), 1.375rem);
       line-height: 1.5;
       text-wrap: balance;
     }
 
     .xl-hero-copy.product-intro-rule::after {
       margin-inline: calc(45px - var(--hero-gutter));
-    }
-
-    .xl-finish-copy h2,
-    .xl-made-copy h2,
-    .xl-centered-copy h2,
-    .xl-hang-copy h2 {
-      font-weight: 900;
-      letter-spacing: -.055em;
-      line-height: 1;
-    }
-
-    .xl-finish-copy h2::after,
-    .xl-made-copy h2::after,
-    .xl-centered-copy h2::after,
-    .xl-hang-copy h2::after {
-      display: block;
-      width: 3.25rem;
-      height: 3px;
-      margin-top: .85rem;
-      background: #ffcd28;
-      content: "";
     }
 
     .xl-made {
@@ -128,35 +92,41 @@
     .xl-made-image {
       display: block;
       align-self: end;
-      width: 100%;
+      width: 97%;
       height: auto;
-      transform: translateX(-25%);
+      transform: translateX(-26%);
       mask-image: linear-gradient(to right, #000 94%, transparent);
     }
 
     .xl-made-copy {
-      --feature-type-unit: 1cqi;
       z-index: 1;
       align-self: start;
       justify-self: end;
       width: 47%;
-      margin: clamp(1.75rem, 11cqi, 4.5rem) var(--xl-copy-end) 1.5rem 0;
+      margin: clamp(1.75rem, calc(11 * var(--xl-feature-unit)), 4.5rem) 2.5% 1.5rem 0;
     }
 
     .xl-made-copy h2,
     .xl-finish-copy h2,
-    .xl-centered-copy h2 {
-      margin: 0 0 clamp(.65rem, calc(3.2 * var(--feature-type-unit)), 1.25rem);
-      font-size: clamp(1.75rem, calc(10.5 * var(--feature-type-unit)), 4.25rem);
+    .xl-centered-copy h2,
+    .xl-hang-copy h2 {
+      margin: 0 0 clamp(.65rem, calc(3.2 * var(--xl-feature-unit)), 1.25rem);
+      font-size: clamp(1.625rem, calc(9.5 * var(--xl-feature-unit)), 4.25rem);
+      font-weight: 900;
       line-height: .96;
+      letter-spacing: -.055em;
     }
 
     .xl-made-copy h2::after,
     .xl-finish-copy h2::after,
-    .xl-centered-copy h2::after {
-      width: calc(17 * var(--feature-type-unit));
-      height: clamp(3px, var(--feature-type-unit), 6px);
-      margin-top: clamp(.5rem, calc(2.4 * var(--feature-type-unit)), 1rem);
+    .xl-centered-copy h2::after,
+    .xl-hang-copy h2::after {
+      display: block;
+      width: calc(17 * var(--xl-feature-unit));
+      height: clamp(3px, var(--xl-feature-unit), 6px);
+      margin-top: clamp(.5rem, calc(2.4 * var(--xl-feature-unit)), 1rem);
+      background: #ffcd28;
+      content: "";
     }
 
     .xl-made-copy p {
@@ -165,15 +135,17 @@
 
     .xl-made-copy p,
     .xl-finish-copy p,
-    .xl-centered-copy p {
+    .xl-centered-copy p,
+    .xl-hang-copy p {
       margin: 0;
-      font-size: clamp(1rem, calc(3.9 * var(--feature-type-unit)), 1.5rem);
-      line-height: 1.15;
+      font-size: clamp(1rem, calc(.7rem + 1.55 * var(--xl-feature-unit)), 1.375rem);
+      line-height: 1.35;
     }
 
     .xl-moments,
     .xl-finish,
-    .xl-hang {
+    .xl-hang,
+    .xl-display-section {
       position: relative;
       z-index: 0;
       display: grid;
@@ -185,7 +157,17 @@
 
     .xl-moments {
       z-index: 1;
-      width: 100%;
+      width: min(100%, 760px);
+    }
+
+    @supports (width: 1cqi) {
+      .xl-made-copy,
+      .xl-finish-copy,
+      .xl-hang-copy,
+      .xl-hang-image,
+      .xl-centered-copy {
+        --xl-feature-unit: min(1cqi, 6.4px);
+      }
     }
 
     .xl-finish-image,
@@ -211,13 +193,12 @@
 
     .xl-moments-image {
       /* The models span 574px of the 1024px source, with a small edge allowance. */
-      --photo-unit: calc(100cqi / 574);
       display: block;
       justify-self: center;
-      width: calc(1024 * var(--photo-unit));
+      width: calc(100% * 1024 / 574);
       height: auto;
-      margin-block: calc(-555 * var(--photo-unit)) calc(-36 * var(--photo-unit));
-      transform: translateX(calc(-3 * var(--photo-unit)));
+      margin-block: calc(-100% * 555 / 574) calc(-100% * 36 / 574);
+      transform: translateX(calc(-100% * 3 / 1024));
     }
 
     .xl-centered-copy,
@@ -228,79 +209,58 @@
     }
 
     .xl-centered-copy {
-      --feature-type-unit: min(1cqi, 6.4px);
       justify-self: center;
-      width: min(100%, 640px);
+      width: min(calc(100% - 2 * var(--xl-copy-gutter)), 640px);
       text-align: center;
     }
 
     .xl-centered-copy h2 {
-      width: 80%;
-      margin-inline: auto;
+      text-wrap: balance;
     }
 
     .xl-centered-copy h2::after {
-      width: calc(26 * var(--feature-type-unit));
+      width: calc(26 * var(--xl-feature-unit));
       margin-inline: auto;
     }
 
     .xl-centered-copy p {
-      margin-inline: var(--xl-copy-start) var(--xl-copy-end);
-      text-align: justify;
-      text-align-last: center;
+      max-width: 54ch;
+      margin-inline: auto;
     }
 
-    .xl-hang-copy h2 {
-      margin: 0 0 clamp(.65rem, 2.6cqi, 1rem);
-      font-size: clamp(1.75rem, 10cqi, 4rem);
-      line-height: .94;
-    }
-
-    .xl-hang-copy h2::after {
-      height: clamp(3px, 1.15cqi, 7px);
-      margin-top: clamp(.5rem, 2.75cqi, 1.15rem);
-    }
-
-    .xl-hang-copy p {
-      margin: 0;
-      font-size: clamp(1rem, 3.65vw, 1.5rem);
-      line-height: 1.2;
-    }
-
-    .xl-finish {
-      --finish-copy-width: 640px;
-      --finish-photo-offset: clamp(-48px, -8vw, -24px);
-      width: 100%;
-      grid-template-columns: 1fr min(100%, var(--finish-copy-width)) 1fr;
-      margin-block-end: var(--finish-photo-offset);
-    }
-
-    .xl-finish-image {
-      grid-column: 1 / -1;
-      transform: translate(clamp(12px, 4cqi, 24px), var(--finish-photo-offset));
-    }
-
-    .xl-finish-copy {
-      --feature-type-unit: min(1cqi, var(--finish-copy-width) / 100);
-      grid-column: 2;
-      margin-block: calc(44cqi + var(--finish-photo-offset)) calc(.5rem - var(--finish-photo-offset));
-      margin-inline: var(--xl-copy-start) 7.5%;
-    }
-
-    .xl-finish-copy p {
-      max-width: max(8rem, calc(38 * var(--feature-type-unit)));
-    }
-
+    .xl-finish,
     .xl-hang {
       grid-template-columns: minmax(0, 1fr);
       overflow: hidden;
     }
 
+    .xl-finish-image {
+      align-self: center;
+      justify-self: end;
+      width: 70%;
+      transform: translateX(16%);
+    }
+
+    .xl-finish-copy {
+      align-self: center;
+      width: 46%;
+      margin: clamp(1rem, 4%, 2rem) var(--xl-copy-gutter);
+    }
+
+    .xl-finish-copy h2 {
+      font-size: clamp(1.4rem, calc(7.7 * var(--xl-feature-unit)), 3.5rem);
+    }
+
+    .xl-finish-copy p {
+      max-width: 28ch;
+    }
+
     .xl-hang-image {
       justify-self: center;
       width: 150%;
-      margin-block-start: -70cqi;
-      margin-block-end: -22cqi;
+      /* Give the copy more vertical room when it wraps on narrow screens. */
+      margin-block-start: max(calc(-70 * var(--xl-feature-unit)), calc(8rem - 96 * var(--xl-feature-unit)));
+      margin-block-end: -22%;
       transform: translateX(-6%);
     }
 
@@ -311,24 +271,16 @@
     }
 
     .xl-hang-copy h2::after {
-      width: 22cqi;
+      width: calc(22 * var(--xl-feature-unit));
     }
 
     .xl-hang-copy p {
-      max-width: 49cqi;
+      max-width: calc(48 * var(--xl-feature-unit));
     }
 
     .xl-display-section {
-      display: grid;
       grid-template-columns: minmax(0, 1fr);
-      container-type: inline-size;
       padding-block-start: clamp(18px, 4vw, 32px);
-    }
-
-    .xl-display-section h2 {
-      width: auto;
-      margin-inline: var(--xl-copy-end);
-      text-wrap: balance;
     }
 
     .xl-display {
@@ -416,7 +368,7 @@
     </section>
 
     <section class="xl-hang" aria-labelledby="xl-hang-title">
-      <img class="xl-hang-image" src="../assets/product-section/hangon-to-themoment-white.png" alt="An XL Strip tote hanging from its black stick-on hook" width="887" height="1774" loading="lazy" decoding="async">
+      <img class="xl-hang-image" src="../assets/product-section/hangon-to-themoment-white.png?v=4" alt="An XL Strip tote hanging from its black stick-on hook" width="887" height="1774" loading="lazy" decoding="async">
       <div class="xl-hang-copy">
         <h2 id="xl-hang-title">Hang on to<br>the moment.</h2>
         <p>Your favourite moments deserve to be seen. Every XL Strip comes with a stick-on hook, ready to hang on a smooth surface—<wbr>no drilling needed.</p>

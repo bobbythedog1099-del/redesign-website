@@ -22,21 +22,27 @@ body.home {
   position: relative;
   z-index: 2;
   display: flex;
+  justify-content: space-between;
   align-items: flex-start;
+  gap: .75rem;
   padding: clamp(22px, 4vw, 48px) clamp(18px, 5.7vw, 80px);
   background: #fff;
+}
+
+.home-logo {
+  min-inline-size: 0;
 }
 
 .home-logo img {
   display: block;
   width: clamp(100px, 32vw, 320px);
+  max-width: 100%;
   height: auto;
 }
 
 .home-menu {
-  position: absolute;
-  top: clamp(22px, 4vw, 48px);
-  right: clamp(18px, 5.7vw, 80px);
+  position: relative;
+  flex: none;
 }
 
 .home-menu summary {
@@ -66,6 +72,9 @@ body.home {
   right: 0;
   display: grid;
   width: max-content;
+  max-inline-size: calc(100vw - 36px);
+  max-block-size: min(70vh, 24rem);
+  overflow: auto;
   padding: .35rem;
   border: 1px solid #e9dbc9;
   border-radius: .65rem;
@@ -74,10 +83,14 @@ body.home {
 }
 
 .home-menu a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
   padding: .65rem .8rem;
   border-radius: .35rem;
   color: inherit;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .home-menu a:hover,
@@ -89,16 +102,30 @@ body.home {
   --ink: #fffdf7;
   --top-ink: #1d201b;
   --bottom-fade: clamp(26px, 7%, 60px);
-  --corner-length: clamp(16px, 4cqi, 38px);
-  --line: clamp(1px, .32cqi, 3px);
+  --viewfinder-unit: 1vw;
+  --corner-length: clamp(16px, calc(4 * var(--viewfinder-unit)), 38px);
+  --line: clamp(1px, calc(.32 * var(--viewfinder-unit)), 3px);
   position: relative;
   isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(.75rem, 2fr) auto minmax(.75rem, 1fr) auto;
+  column-gap: .5rem;
   container-type: inline-size;
   overflow: hidden;
-  min-height: 380px;
+  inline-size: 100%;
+  min-block-size: clamp(21rem, 96vw, 23.75rem);
   aspect-ratio: 1;
+  padding-block: clamp(1.25rem, 7%, 4.5rem) clamp(2rem, 7%, 4.125rem);
+  padding-inline: 4.8%;
   color: var(--ink);
   background: radial-gradient(ellipse at 60% 48%, #322018, #190f0b 60%, #100b09);
+}
+
+@supports (width: 1cqi) {
+  .viewfinder {
+    --viewfinder-unit: 1cqi;
+  }
 }
 
 .viewfinder-track {
@@ -157,13 +184,10 @@ body.home {
 }
 
 .camera-status {
-  position: absolute;
-  inset: 6% 7% auto;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
+  grid-area: 1 / 2;
+  align-self: start;
   text-shadow: 0 1px 4px #000, 0 2px 9px #0009;
-  font-size: clamp(.67rem, 2.45cqi, 1.4rem);
+  font-size: clamp(.75rem, calc(2.45 * var(--viewfinder-unit)), 1.4rem);
   font-weight: 800;
   letter-spacing: .095em;
   text-transform: uppercase;
@@ -184,15 +208,14 @@ body.home {
 }
 
 .lens-title {
-  position: absolute;
+  grid-area: 1 / 1;
   isolation: isolate;
-  top: 8%;
-  left: 7%;
-  width: fit-content;
   margin: 0;
+  margin-inline-start: 2.2%;
   text-shadow: 0 2px 6px #000b, 0 3px 16px #0008;
-  font: 700 clamp(2.25rem, 11cqi, 6.2rem)/.83 Georgia, "Times New Roman", serif;
+  font: 700 clamp(2.25rem, calc(11 * var(--viewfinder-unit)), 6.2rem)/.83 Georgia, "Times New Roman", serif;
   letter-spacing: -.045em;
+  overflow-wrap: anywhere;
 }
 
 .lens-title em {
@@ -200,14 +223,12 @@ body.home {
 }
 
 .focus-frame {
-  position: absolute;
-  top: 60%;
-  left: 50%;
+  grid-area: 3 / 1 / 4 / -1;
+  justify-self: center;
   display: grid;
   place-items: center;
-  width: clamp(100px, 19cqi, 175px);
+  width: clamp(100px, calc(19 * var(--viewfinder-unit)), 175px);
   aspect-ratio: 1.56;
-  transform: translate(-50%, -50%);
 }
 
 .camera-play {
@@ -217,7 +238,7 @@ body.home {
   min-width: 52px;
   aspect-ratio: 1;
   padding: 0;
-  border: max(2px, .4cqi) solid currentColor;
+  border: max(2px, calc(.4 * var(--viewfinder-unit))) solid currentColor;
   border-radius: 50%;
   background: #100b0966;
   color: inherit;
@@ -246,8 +267,7 @@ body.home {
 }
 
 .camera-footer {
-  position: absolute;
-  inset: auto 4.8% max(4.2%, calc(var(--bottom-fade) + 6px));
+  grid-area: 5 / 1 / 6 / -1;
 }
 
 .camera-caption {
@@ -255,25 +275,28 @@ body.home {
   justify-content: space-between;
   align-items: end;
   gap: .5rem;
-  margin-bottom: clamp(9px, 2.2cqi, 22px);
+  margin-bottom: clamp(9px, calc(2.2 * var(--viewfinder-unit)), 22px);
+  text-shadow: 0 1px 4px #000, 0 2px 9px #0009;
 }
 
 .camera-caption h2 {
   margin: 0;
-  font-size: clamp(.76rem, 2.85cqi, 1.65rem);
+  font-size: clamp(.875rem, calc(2.85 * var(--viewfinder-unit)), 1.65rem);
   letter-spacing: .055em;
+  overflow-wrap: anywhere;
   text-transform: uppercase;
 }
 
 .camera-caption p,
 .camera-time {
   margin: .2em 0 0;
-  font-size: clamp(.69rem, 2.4cqi, 1.4rem);
+  font-size: clamp(.8125rem, calc(2.4 * var(--viewfinder-unit)), 1.4rem);
   letter-spacing: .025em;
 }
 
 .camera-time {
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .camera-controls {
@@ -283,12 +306,12 @@ body.home {
   justify-content: space-between;
   gap: .4rem;
   margin-inline: 2.5%;
-  font-size: clamp(.63rem, 2.4cqi, 1.4rem);
+  font-size: clamp(.8125rem, calc(2.4 * var(--viewfinder-unit)), 1.4rem);
   font-weight: 700;
 }
 
 .camera-fullscreen {
-  min-height: 36px;
+  min-height: 44px;
   padding: .45em .85em;
   border: 1px solid currentColor;
   border-radius: 999px;
@@ -300,7 +323,7 @@ body.home {
 
 .camera-fullscreen-status {
   margin: .35em 2.5% 0;
-  font-size: clamp(.68rem, 2cqi, 1rem);
+  font-size: clamp(.8125rem, calc(2 * var(--viewfinder-unit)), 1rem);
   text-align: right;
 }
 
@@ -311,16 +334,16 @@ body.home {
 .camera-navigation {
   display: flex;
   align-items: center;
-  gap: clamp(7px, 2.8cqi, 27px);
+  gap: clamp(7px, calc(2.8 * var(--viewfinder-unit)), 27px);
 }
 
 .camera-arrow {
   display: grid;
-  width: clamp(24px, 5.4cqi, 52px);
+  width: clamp(44px, calc(5.4 * var(--viewfinder-unit)), 52px);
   padding: 0;
   aspect-ratio: 1;
   place-items: center;
-  border: max(1px, .22cqi) solid currentColor;
+  border: max(1px, calc(.22 * var(--viewfinder-unit))) solid currentColor;
   border-radius: 50%;
   background: #100b0966;
   color: inherit;
@@ -504,6 +527,7 @@ body.home {
 
 .photo-dialog {
   width: min(92vw, 58rem);
+  max-inline-size: calc(100% - 1.5rem);
   max-height: 90vh;
   max-height: 90dvh;
   overflow-y: auto;
@@ -572,12 +596,13 @@ body.home {
   margin-top: clamp(1.35rem, 4.6vw, 3rem);
   font-size: clamp(2.05rem, 9vw, 5.5rem);
   line-height: .96;
+  overflow-wrap: anywhere;
 }
 
 .photo-dialog-meta,
 .photo-dialog-description {
   margin: .75em 0 0;
-  font-size: clamp(.9rem, 3.1vw, 1.7rem);
+  font-size: clamp(1rem, 3.1vw, 1.7rem);
   line-height: 1.4;
 }
 
@@ -603,6 +628,7 @@ body.home {
 }
 
 .booking-prints {
+  container-type: inline-size;
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -679,11 +705,17 @@ body.home {
   background: linear-gradient(#92908a, #fff 8%, #f9f9f8);
   box-shadow: 0 10px 13px #0009;
   color: #10100f;
-  font: italic 700 clamp(.92rem, 4.7vw, 2.8rem)/.88 Georgia, serif;
+  font: italic 700 clamp(.92rem, 4.7vw, 2.8rem)/1.05 Georgia, serif;
+  font-size: clamp(.92rem, 6.2cqi, 2.8rem);
   letter-spacing: -.05em;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
+}
+
+.booking-print > span:first-of-type {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .booking-print img {
@@ -726,17 +758,21 @@ body.home {
   outline-offset: 3px;
 }
 
-.session-page {
+.booking-page-main {
   padding: clamp(24px, 6vw, 64px) 6%;
 }
 
-.session-page h1 {
+.booking-page-main h1 {
   margin: 0 0 .5em;
-  font: 700 clamp(2.5rem, 8vw, 5rem)/1 Georgia, serif;
+  font: 700 clamp(2rem, calc(1.1rem + 5vw), 4.75rem)/1.05 Georgia, serif;
   letter-spacing: -.045em;
+  text-wrap: balance;
 }
 
-.session-page a {
+.booking-page-main a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   color: inherit;
 }
 
@@ -820,7 +856,8 @@ body.home {
 
 .photo-formats .product-heading {
   margin: 0 0 clamp(22px, 4vw, 38px);
-  font-size: clamp(2.75rem, 14vw, calc(1.2 * var(--product-heading-size)));
+  font-size: clamp(2rem, 12.5vw, calc(1.2 * var(--product-heading-size)));
+  text-wrap: balance;
 }
 
 .photo-formats .product-intro-rule::after {
@@ -838,6 +875,7 @@ body.home {
 }
 
 .photo-formats-row {
+  --photo-format-unit: 1vw;
   --raised-frame-shadow:
     0 28px 48px -13px #17120dbf,
     0 11px 19px -4px #17120d92,
@@ -846,6 +884,12 @@ body.home {
   grid-template-rows: auto 1fr;
   gap: clamp(10px, 1.5vw, 14px);
   container-type: inline-size;
+}
+
+@supports (width: 1cqi) {
+  .photo-formats-row {
+    --photo-format-unit: 1cqi;
+  }
 }
 
 .photo-formats-row[href] {
@@ -925,30 +969,32 @@ body.home {
 }
 
 .photo-formats-copy {
-  padding: clamp(3px, 1cqi, 6px) clamp(10px, 4cqi, 24px) clamp(10px, 4cqi, 24px);
+  --copy-gutter: clamp(10px, calc(4 * var(--photo-format-unit)), 24px);
+  padding: clamp(3px, var(--photo-format-unit), 6px) var(--copy-gutter) var(--copy-gutter);
 }
 
 .photo-formats-copy h3 {
-  margin: 0 0 clamp(.65rem, 3.2cqi, 1.25rem);
-  font-size: clamp(1.5rem, 8.8cqi, 3.5rem);
+  margin: 0 0 clamp(.65rem, calc(3.2 * var(--photo-format-unit)), 1.25rem);
+  font-size: clamp(1.5rem, calc(8.8 * var(--photo-format-unit)), 3.5rem);
   font-weight: 900;
   letter-spacing: -.055em;
   line-height: .96;
+  overflow-wrap: anywhere;
 }
 
 .photo-formats-copy h3::after {
   display: block;
-  width: 17cqi;
-  height: clamp(3px, 1cqi, 6px);
-  margin-block-start: clamp(.5rem, 2.4cqi, 1rem);
+  width: min(100%, calc(17 * var(--photo-format-unit)));
+  height: clamp(3px, var(--photo-format-unit), 6px);
+  margin-block-start: clamp(.5rem, calc(2.4 * var(--photo-format-unit)), 1rem);
   background: #ffcd28;
   content: "";
 }
 
 .photo-formats-copy p {
   margin: 0;
-  font-size: clamp(.9375rem, 3.9cqi, 1.5rem);
-  line-height: 1.15;
+  font-size: clamp(1rem, calc(3.9 * var(--photo-format-unit)), 1.5rem);
+  line-height: 1.25;
   text-wrap: balance;
 }
 
@@ -975,6 +1021,7 @@ marvin-footer {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(22px, 4vw, 42px);
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 680px) {
@@ -1039,10 +1086,6 @@ marvin-footer {
   color: #d5c8b8;
 }
 
-.site-footer-detail {
-  overflow-wrap: anywhere;
-}
-
 .site-footer .site-footer-copyright {
   margin-block-start: clamp(24px, 4vw, 40px);
   padding-block-start: 1rem;
@@ -1050,14 +1093,14 @@ marvin-footer {
   font-size: .8125rem;
 }
 
-.session-booking {
+.booking-page {
   display: flex;
   min-height: 100vh;
   min-height: 100dvh;
   flex-direction: column;
 }
 
-.session-booking .session-page {
+.booking-page .booking-page-main {
   flex: 1;
   width: 100%;
 }
