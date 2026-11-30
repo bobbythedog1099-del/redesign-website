@@ -906,7 +906,15 @@ body.home {
   }
 }
 
-.photo-formats-row.is-touch-pressed,
+.photo-formats-row.is-touch-pressed {
+  --frame-shadow:
+    0 42px 66px -13px #17120deb,
+    0 20px 32px -7px #17120db8,
+    0 5px 10px #17120d80;
+  --frame-transform: translateY(-20px) scale(1.045);
+  z-index: 1;
+}
+
 .photo-strip li.is-touch-pressed {
   --frame-shadow: var(--raised-frame-shadow);
   --frame-transform: translateY(-3px);
@@ -914,10 +922,18 @@ body.home {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .photo-formats-row {
+    transform-origin: center top;
+  }
+
   .photo-formats-row,
   .photo-strip li {
     transform: var(--frame-transform, none);
     transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  .photo-formats-row.is-touch-pressed {
+    transition-duration: 45ms;
   }
 
   .photo-row:not(.is-dragging) .photo-strip li:not(.is-touch-pressed):has(.photo-open:active) {
