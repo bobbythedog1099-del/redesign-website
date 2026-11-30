@@ -127,6 +127,28 @@ updatePlayback();
 
 window.marvinBookingAudio?.mountBooth?.();
 
+let touchFrame;
+
+document.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "touch" || !event.isPrimary) return;
+
+  const frame = event.target.closest(".photo-formats-row, .photo-strip li");
+  if (!frame) return;
+
+  frame.classList.add("is-touch-pressed");
+  touchFrame = { frame, pointerId: event.pointerId };
+});
+
+function releaseTouchFrame(event) {
+  if (touchFrame?.pointerId !== event.pointerId) return;
+
+  touchFrame.frame.classList.remove("is-touch-pressed");
+  touchFrame = undefined;
+}
+
+window.addEventListener("pointerup", releaseTouchFrame);
+window.addEventListener("pointercancel", releaseTouchFrame);
+
 const photoDialog = document.querySelector(".photo-dialog");
 const photoDialogGallery = photoDialog.querySelector(".photo-dialog-gallery");
 const photoCollage = document.querySelector(".photo-collage");

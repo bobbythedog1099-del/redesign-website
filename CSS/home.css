@@ -862,6 +862,13 @@ body.home {
   }
 }
 
+.photo-formats-row.is-touch-pressed,
+.photo-strip li.is-touch-pressed {
+  --frame-shadow: var(--raised-frame-shadow);
+  --frame-transform: translateY(-3px);
+  z-index: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .photo-formats-row,
   .photo-strip li {
@@ -869,7 +876,7 @@ body.home {
     transition: transform 200ms ease-out, box-shadow 200ms ease-out;
   }
 
-  .photo-row:not(.is-dragging) .photo-strip li:has(.photo-open:active) {
+  .photo-row:not(.is-dragging) .photo-strip li:not(.is-touch-pressed):has(.photo-open:active) {
     --frame-transform: translateY(1px);
   }
 }
