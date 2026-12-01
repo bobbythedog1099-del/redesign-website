@@ -449,13 +449,6 @@ body.home {
   box-shadow: var(--frame-shadow);
 }
 
-.booking-print::after {
-  display: block;
-  aspect-ratio: 1788 / 648;
-  background: url("../assets/universal/marvin-logo-lossless.webp") center / contain no-repeat;
-  content: "";
-}
-
 @supports (width: 100cqi) {
   .photo-strip li {
     width: calc(100cqi * var(--photo-scale));
@@ -676,8 +669,10 @@ body.home {
 
 .print-slot {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
-  padding: clamp(8px, 2vw, 18px) 5% 6%;
+  padding: clamp(8px, 2vw, 18px) 5% max(6%, 18px);
   perspective: 650px;
 }
 
@@ -693,66 +688,67 @@ body.home {
 }
 
 .booking-print {
+  --print-outset: clamp(6px, 1.8vw, 8px);
+  --print-raised-shadow: 0 14px 17px -2px #000a;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .25em;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: clamp(8px, .55em, 14px);
   width: 100%;
-  padding: 7% 5% 8%;
+  padding: 7% 5% 10%;
   border: 0;
   border-radius: 0 0 4px 4px;
   background: linear-gradient(#92908a, #fff 8%, #f9f9f8);
-  box-shadow: 0 10px 13px #0009;
+  box-shadow: var(--print-shadow, 0 10px 13px #0009);
   color: #10100f;
-  font: italic 700 clamp(.92rem, 4.7vw, 2.8rem)/1.05 Georgia, serif;
-  font-size: clamp(.92rem, 6.2cqi, 2.8rem);
-  letter-spacing: -.05em;
+  font: 700 clamp(1rem, 4.1vw, 1.6rem)/1.12 Georgia, serif;
+  font-size: clamp(1rem, 4.7cqi, 1.6rem);
+  letter-spacing: -.025em;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
 }
 
-.booking-print > span:first-of-type {
+.booking-print-label {
+  align-self: start;
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 
+.booking-print-label strong {
+  display: block;
+  text-wrap: balance;
+}
+
+.booking-print-label small {
+  display: block;
+  margin-block-start: .35em;
+  color: #514b43;
+  font: 600 clamp(.75rem, .7em, .875rem)/1.25 Arial, sans-serif;
+  letter-spacing: normal;
+}
+
 .booking-print img {
-  grid-column: 1 / -1;
+  display: block;
   width: 100%;
   aspect-ratio: 1.6;
   object-fit: cover;
 }
 
-.booking-print::after {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: 19%;
-  margin-top: .2em;
-}
-
-.booking-arrow {
-  display: grid;
-  width: 1.5em;
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 50%;
-  background: #ffd369;
-  font: normal 700 .85em/1 Arial, sans-serif;
-}
-
-.booking-print:hover .booking-arrow {
-  background: #ffbd33;
+.booking-print:is(:active, :focus-visible, .is-touch-pressed) {
+  --print-shift: var(--print-outset);
+  --print-shadow: var(--print-raised-shadow);
 }
 
 @media (hover: hover) {
-  .booking-session-link:hover img {
-    filter: brightness(1.1);
+  .booking-print:hover {
+    --print-shift: var(--print-outset);
+    --print-shadow: var(--print-raised-shadow);
   }
 }
 
-.booking-session-link:focus-visible,
+.booking-print:focus-visible,
 .booking-session-link:active {
   outline: 2px solid #15110e;
   outline-offset: 3px;
@@ -777,6 +773,11 @@ body.home {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .booking-print {
+    translate: 0 var(--print-shift, 0px);
+    transition: translate 160ms ease-out, box-shadow 160ms ease-out;
+  }
+
   .booking-prints.is-awaiting-print .booking-print {
     visibility: hidden;
   }

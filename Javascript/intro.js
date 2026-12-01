@@ -5,7 +5,7 @@
   const introStyle = document.querySelector('link[rel="stylesheet"]');
   const homeUrl = holdCue.href;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const holdDuration = 2400;
+  const holdDuration = 1200;
   const introEvents = new AbortController();
   const options = { signal: introEvents.signal };
   let hold;
@@ -13,7 +13,6 @@
   let holdTimer;
   let entering = false;
   let homeRequest;
-  let settleRelease;
 
   function unlockBookingAudio() {
     const audio = window.marvinBookingAudio;
@@ -71,15 +70,31 @@
     holdCue.textContent = "Opening…";
     holdCue.setAttribute("aria-label", "Opening Marvin Studio");
 
-    // Let the compatibility click reach the intro before replacing its elements.
-    const releaseSettled = hold?.pointer !== undefined ? new Promise(resolve => {
-      const timer = window.setTimeout(resolve, hold.pointerType === "touch" ? 340 : 100);
-      settleRelease = () => {
-        window.clearTimeout(timer);
-        resolve();
-      };
-    }) : Promise.resolve();
-    const [home] = await Promise.all([prepareHome(), releaseSettled]);
+    if (hold?.pointer !== undefined) {
+      // Keep the release click from activating a control in the new view.
+      const release = new AbortController();
+      const capture = { capture: true, signal: release.signal };
+      window.addEventListener("pointerdown", () => release.abort(), capture);
+      window.addEventListener("click", event => {
+        if (event.detail === 0) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        unlockBookingAudio();
+        release.abort();
+      }, capture);
+    }
+    if (hold?.key) {
+      const key = hold.key;
+      const release = new AbortController();
+      const capture = { capture: true, signal: release.signal };
+      window.addEventListener("keydown", event => {
+        if (event.key === key && event.repeat) event.preventDefault();
+      }, capture);
+      window.addEventListener("keyup", event => {
+        if (event.key === key) release.abort();
+      }, capture);
+    }
+    const home = await prepareHome();
 
     if (!home) {
       window.location.assign(homeUrl);
@@ -113,13 +128,6 @@
     });
   }
 
-  function markHoldReady() {
-    if (!hold) return;
-    hold.ready = true;
-    holdCue.textContent = "Release to enter";
-    holdCue.setAttribute("aria-label", "Release to enter Marvin Studio");
-  }
-
   function resetCue() {
     holdCue.textContent = "Tap and hold";
     holdCue.setAttribute("aria-label", "Tap and hold to enter Marvin Studio");
@@ -132,7 +140,7 @@
     prepareHome();
 
     if (reducedMotion.matches || !grid.animate) {
-      holdTimer = window.setTimeout(markHoldReady, holdDuration);
+      holdTimer = window.setTimeout(enterHome, holdDuration);
       return;
     }
 
@@ -146,7 +154,7 @@
         fill: "both",
       });
       rotation.onfinish = () => {
-        if (rotation.currentTime >= holdDuration) markHoldReady();
+        if (hold && rotation.currentTime >= holdDuration) enterHome();
       };
     } else {
       rotation.updatePlaybackRate(1);
@@ -172,7 +180,8 @@
   }
 
   function finishHold() {
-    if (hold?.ready || rotation?.currentTime >= holdDuration) enterHome();
+    if (entering) return;
+    if (rotation?.currentTime >= holdDuration) enterHome();
     else cancelHold();
   }
 
@@ -203,13 +212,6 @@
     if (entering) unlockBookingAudio();
     else if (hold?.pointerType === "touch") finishHold();
   }, options);
-  hero.addEventListener("click", (event) => {
-    if (!entering) return;
-    event.preventDefault();
-    unlockBookingAudio();
-    settleRelease?.();
-  }, options);
-
   holdCue.addEventListener("keydown", (event) => {
     if (!["Enter", " "].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();

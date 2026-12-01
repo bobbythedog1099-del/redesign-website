@@ -1,7 +1,7 @@
 (() => {
   const display = document.querySelector(".xl-display");
   const picture = display.querySelector("img");
-  const toggle = display.querySelector("button");
+  const playIcon = display.querySelector(".xl-display-play");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const frameUrls = Array.from({ length: 8 }, (_, index) => new URL(`${index + 1}.jpg`, picture.src));
   let visible = !("IntersectionObserver" in window);
@@ -13,7 +13,8 @@
 
   function updatePlayback() {
     window.clearInterval(timer);
-    toggle.textContent = playing ? "Pause animation" : "Play animation";
+    playIcon.hidden = playing || display.disabled;
+    display.setAttribute("aria-label", playing ? "Pause XL Strip animation" : "Play XL Strip animation");
     if (!visible || !playing || document.hidden) return;
 
     if (!frames.length) {
@@ -27,7 +28,8 @@
         updatePlayback();
       }).catch(() => {
         playing = false;
-        toggle.hidden = true;
+        display.disabled = true;
+        display.setAttribute("aria-label", "XL Strip display preview");
       });
       return;
     }
@@ -38,8 +40,8 @@
     }, 700);
   }
 
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
+  display.disabled = false;
+  display.addEventListener("click", () => {
     playing = !playing;
     updatePlayback();
   });

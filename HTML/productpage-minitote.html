@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Meet the Marvin Studio Mini Tote, a clear carry tote for two of your favourite photo booth portraits.">
   <title>Mini Tote | Marvin Studio</title>
-  <link rel="stylesheet" href="../CSS/home.css?v=65">
+  <link rel="stylesheet" href="../CSS/home.css?v=71">
   <link rel="stylesheet" href="../CSS/scrollbars.css">
-  <script src="../Javascript/booking-audio.js?v=5" data-booking-booth defer></script>
+  <script src="../Javascript/booking-audio.js?v=6" data-booking-booth defer></script>
   <script src="../Javascript/site-footer.js" defer></script>
   <style>
     .mini-tote-page {
@@ -36,7 +36,17 @@
     }
 
     .mini-tote-hero-image {
+      position: relative;
       overflow: hidden;
+    }
+
+    .mini-tote-hero-image::after {
+      position: absolute;
+      inset: auto 0 0;
+      height: clamp(26px, 7%, 60px);
+      background: linear-gradient(to top, #fff, transparent);
+      pointer-events: none;
+      content: "";
     }
 
     .mini-tote-hero-image > .mini-tote-photo {
@@ -65,32 +75,43 @@
     }
 
     .mini-tote-features {
-      display: grid;
-      gap: clamp(24px, 5vw, 56px);
-      margin-block: clamp(20px, 5vw, 48px);
+      --feature-spacing: clamp(20px, 5vw, 48px);
+      --display-photo-rise: clamp(1rem, 7vw, 3rem);
+      margin-block: var(--feature-spacing) calc(var(--feature-spacing) - var(--display-photo-rise));
     }
 
     .mini-tote-feature {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      align-items: center;
+      width: min(100%, 640px);
+      margin-inline: auto;
+      overflow: hidden;
+    }
+
+    .mini-tote-feature > .mini-tote-feature-copy,
+    .mini-tote-feature > .mini-tote-photo {
+      grid-area: 1 / 1;
+    }
+
+    .mini-tote-feature > .mini-tote-photo {
+      align-self: end;
     }
 
     .mini-tote-feature-copy {
-      width: min(100%, 39rem);
-      margin-inline: auto;
-      padding: clamp(1rem, 4vw, 3.5rem) clamp(1rem, 5vw, 4rem);
-      text-align: center;
+      z-index: 1;
+      align-self: start;
+      width: 47%;
+      margin-block: clamp(1.75rem, 11vw, 4.5rem) 1.5rem;
+      text-align: start;
     }
 
     .mini-tote-feature h2 {
       margin: 0 0 .5em;
-      font-size: clamp(1.9rem, calc(1.3rem + 2.6vw), 4rem);
+      font-size: clamp(1.625rem, 7vw, 3.5rem);
       letter-spacing: -.045em;
       line-height: 1.05;
       hyphens: auto;
       overflow-wrap: anywhere;
-      text-wrap: balance;
     }
 
     .mini-tote-feature--display h2 {
@@ -98,9 +119,8 @@
     }
 
     .mini-tote-feature h2::after {
-      width: clamp(3.5rem, 12vw, 6rem);
+      width: min(100%, clamp(3.5rem, 12vw, 6rem));
       height: 4px;
-      margin-inline: auto;
     }
 
     .mini-tote-feature p {
@@ -109,28 +129,31 @@
       line-height: 1.5;
     }
 
-    @media (min-width: 48rem) {
-      .mini-tote-feature {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .mini-tote-feature--carry .mini-tote-photo {
+      width: 124%;
+      transform: translateX(-28.5%);
+      mask-image: linear-gradient(to right, #000 94%, transparent);
+    }
 
-      .mini-tote-feature-copy {
-        text-align: start;
-      }
+    .mini-tote-feature--carry .mini-tote-feature-copy {
+      align-self: center;
+      justify-self: end;
+      margin-block: 0 9%;
+      margin-inline-end: 2.5%;
+    }
 
-      .mini-tote-feature h2::after {
-        margin-inline: 0;
-      }
+    .mini-tote-feature--display .mini-tote-photo {
+      position: relative;
+      inset-block-start: calc(-1 * var(--display-photo-rise));
+      justify-self: end;
+      width: 88%;
+    }
 
-      .mini-tote-feature--carry .mini-tote-photo {
-        grid-column: 1;
-        grid-row: 1;
-      }
-
-      .mini-tote-feature--carry .mini-tote-feature-copy {
-        grid-column: 2;
-        grid-row: 1;
-      }
+    .mini-tote-feature--display .mini-tote-feature-copy {
+      margin-block-start: clamp(1rem, 5vw, 2rem);
+      margin-inline-start: 5%;
+      /* Leave room for the bag below the copy when text wraps. */
+      margin-block-end: 74%;
     }
 
     .mini-tote-page .booking-prints {
@@ -169,7 +192,7 @@
   <main>
     <section class="mini-tote-hero" aria-labelledby="mini-tote-title">
       <div class="mini-tote-hero-image">
-        <img class="mini-tote-photo" src="../assets/product-section/mini-tote-hero.png" alt="A model holding the clear Mini Tote with two portraits in front of oversized ELEGANT lettering" width="1199" height="1312" fetchpriority="high">
+        <img class="mini-tote-photo" src="../assets/product-section/mini-tote-hero.png?v=2" alt="A model holding the clear Mini Tote with two portraits in front of oversized ELEGANT lettering" width="1199" height="1312" fetchpriority="high">
       </div>
       <div class="mini-tote-intro product-intro-rule">
         <h1 class="product-heading" id="mini-tote-title">Meet the Mini Tote.</h1>
@@ -201,13 +224,13 @@
       <div class="print-slot">
         <a class="booking-print booking-session-link" href="book-session.html">
           <img src="../assets/universal/print-session.png" alt="">
-          <span>Book a<br>Session</span><span class="booking-arrow" aria-hidden="true">→</span>
+          <span class="booking-print-label"><strong>Studio Experience</strong><small lang="id">Foto di Studio</small></span>
         </a>
       </div>
       <div class="print-slot">
         <a class="booking-print" href="book-event.html">
           <img src="../assets/universal/print-event.png" alt="">
-          <span>Book an<br>Event</span><span class="booking-arrow" aria-hidden="true">→</span>
+          <span class="booking-print-label"><strong>Event Experience</strong><small lang="id">Booking Acara</small></span>
         </a>
       </div>
     </section>

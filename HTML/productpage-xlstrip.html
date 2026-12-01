@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>XL Strip | Marvin Studio</title>
-  <link rel="stylesheet" href="../CSS/home.css?v=65">
+  <link rel="stylesheet" href="../CSS/home.css?v=71">
   <link rel="stylesheet" href="../CSS/scrollbars.css">
-  <script src="../Javascript/booking-audio.js?v=5" data-booking-booth defer></script>
+  <script src="../Javascript/booking-audio.js?v=6" data-booking-booth defer></script>
   <script src="../Javascript/site-footer.js" defer></script>
-  <script src="../Javascript/xl-display.js" defer></script>
+  <script src="../Javascript/xl-display.js?v=3" defer></script>
   <style>
     .xl-product-page {
       --xl-copy-gutter: clamp(.875rem, 4vw, 2rem);
@@ -238,13 +238,14 @@
       align-self: center;
       justify-self: end;
       width: 70%;
-      transform: translateX(16%);
+      transform: translateX(4%);
     }
 
     .xl-finish-copy {
       align-self: center;
       width: 46%;
       margin: clamp(1rem, 4%, 2rem) var(--xl-copy-gutter);
+      margin-inline-start: calc(var(--xl-copy-gutter) + clamp(6px, 2vw, 12px));
     }
 
     .xl-finish-copy h2 {
@@ -284,8 +285,45 @@
     }
 
     .xl-display {
+      display: block;
       width: min(calc(100% - clamp(24px, 6vw, 48px)), 640px);
       margin: clamp(18px, 4vw, 32px) auto clamp(44px, 10vw, 72px);
+    }
+
+    .xl-display:enabled {
+      cursor: pointer;
+    }
+
+    .xl-display:focus-visible {
+      outline: 2px solid #5d4f43;
+      outline-offset: 4px;
+    }
+
+    .xl-display-play {
+      position: absolute;
+      z-index: 1;
+      inset: 50% auto auto 50%;
+      display: grid;
+      width: clamp(48px, 12vw, 64px);
+      aspect-ratio: 1;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #15110ed9;
+      pointer-events: none;
+    }
+
+    .xl-display-play[hidden] {
+      display: none;
+    }
+
+    .xl-display-play::before {
+      width: 32%;
+      height: 38%;
+      margin-inline-start: 5%;
+      background: #fff;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      content: "";
     }
 
     .xl-display img {
@@ -297,19 +335,6 @@
       border-radius: var(--frame-inner-radius);
     }
 
-    .xl-display-toggle {
-      position: absolute;
-      z-index: 1;
-      inset: auto 1rem 1rem auto;
-      min-height: 44px;
-      padding: .6rem .9rem;
-      border: 1px solid #15110e;
-      border-radius: 999px;
-      background: #fff;
-      color: #15110e;
-      font: 700 .875rem/1.2 Arial, sans-serif;
-      cursor: pointer;
-    }
   </style>
 </head>
 <body class="home">
@@ -380,10 +405,10 @@
         <h2 id="xl-display-title">Display it your way</h2>
         <p>Make any space a little more personal. From your wardrobe to your workspace, the XL Strip keeps your favourite moments on display</p>
       </div>
-      <div class="xl-display white-frame">
+      <button class="xl-display white-frame" type="button" aria-label="XL Strip display preview" disabled>
         <img src="../assets/product-section/displayxl-animation/web/1.jpg" width="720" height="1280" alt="A four-photo XL Strip hanging from a wall hook" loading="lazy" decoding="async">
-        <button class="xl-display-toggle" type="button" hidden>Play animation</button>
-      </div>
+        <span class="xl-display-play" aria-hidden="true" hidden></span>
+      </button>
     </section>
 
     <section class="booking-prints" id="booking" aria-labelledby="booking-heading">
@@ -392,13 +417,13 @@
       <div class="print-slot">
         <a class="booking-print booking-session-link" href="book-session.html">
           <img src="../assets/universal/print-session.png" alt="">
-          <span>Book a<br>Session</span><span class="booking-arrow" aria-hidden="true">→</span>
+          <span class="booking-print-label"><strong>Studio Experience</strong><small lang="id">Foto di Studio</small></span>
         </a>
       </div>
       <div class="print-slot">
         <a class="booking-print" href="book-event.html">
           <img src="../assets/universal/print-event.png" alt="">
-          <span>Book an<br>Event</span><span class="booking-arrow" aria-hidden="true">→</span>
+          <span class="booking-print-label"><strong>Event Experience</strong><small lang="id">Booking Acara</small></span>
         </a>
       </div>
     </section>

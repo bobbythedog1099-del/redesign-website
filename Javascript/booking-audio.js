@@ -33,6 +33,24 @@ window.marvinBookingAudio = (() => {
 
   function mountBooth() {
     const bookingPrints = document.querySelector(".booking-prints");
+    let pressedPrint;
+
+    bookingPrints.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "touch" || !event.isPrimary) return;
+      const print = event.target.closest(".booking-print");
+      if (!print) return;
+      print.classList.add("is-touch-pressed");
+      pressedPrint = { print, pointerId: event.pointerId };
+    });
+
+    function releasePrint(event) {
+      if (pressedPrint?.pointerId !== event.pointerId) return;
+      pressedPrint.print.classList.remove("is-touch-pressed");
+      pressedPrint = undefined;
+    }
+
+    window.addEventListener("pointerup", releasePrint);
+    window.addEventListener("pointercancel", releasePrint);
 
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
