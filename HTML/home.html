@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Through Our Lens | Marvin Studio</title>
-  <link rel="stylesheet" href="../CSS/home.css?v=71">
+  <link rel="stylesheet" href="../CSS/home.css?v=75">
   <link rel="stylesheet" href="../CSS/scrollbars.css">
   <script src="../Javascript/booking-audio.js?v=6" defer></script>
   <script src="../Javascript/site-footer.js" defer></script>
-  <script src="../Javascript/home.js?v=25" data-home-entry defer></script>
+  <script src="../Javascript/home.js?v=26" data-home-entry defer></script>
 </head>
 <body class="home">
-  <header class="home-header">
+  <header class="home-header" tabindex="-1">
     <a class="home-logo" href="../index.html" aria-label="Marvin Studio intro">
       <img src="../assets/universal/marvin-logo-lossless.webp" alt="Marvin Studio" width="1788" height="648">
     </a>
@@ -22,11 +22,9 @@
         <span aria-hidden="true"></span>
       </summary>
       <nav aria-label="Main navigation">
-        <a href="#through-our-lens">Through Our Lens</a>
-        <a href="#photo-strip">Event Photos</a>
-        <a href="#booking">Booking</a>
-        <a href="#photo-formats-title">Photo Formats</a>
-        <a href="#contact">Contact</a>
+        <a href="home.html" aria-current="page">Home</a>
+        <a href="book-session.html">Foto di Studio</a>
+        <a href="book-event.html">Booking acara</a>
       </nav>
     </details>
   </header>
@@ -153,16 +151,55 @@
             </div>
           </a>
 
-          <div class="photo-formats-row white-frame">
-            <div class="photo-formats-media photo-formats-placeholder" aria-hidden="true"></div>
+          <a class="photo-formats-row photo-formats-row--4r white-frame" href="productpage-4r.html" aria-labelledby="format-4r-title">
+            <div class="photo-formats-media">
+              <img src="../assets/product-section/4r/hero.png" alt="A model holding a classic 4R photo print" width="982" height="1602" loading="lazy" decoding="async">
+            </div>
             <div class="photo-formats-copy">
-              <h3>4R</h3>
+              <h3 id="format-4r-title">4R</h3>
               <p>One favorite shot in a classic print.</p>
             </div>
-          </div>
+          </a>
         </div>
       </section>
     </div>
+
+    <section class="home-social" aria-labelledby="home-social-title">
+      <div class="home-social-panel">
+        <header class="home-social-intro">
+          <p class="home-social-eyebrow">THERE'S ALWAYS SOMETHING NEW</p>
+          <h2 class="product-heading" id="home-social-title">Stay in the frame.</h2>
+          <p class="home-social-description">From special programs to limited-edition holiday frames, there's always something exciting happening at MARVIN. Follow us and don't miss a moment.</p>
+        </header>
+
+        <div class="home-social-cards">
+          <a class="home-social-card" href="https://www.instagram.com/marvinstudio_id/" target="_blank" rel="noopener">
+            <img src="../assets/social/instagram.svg" width="40" height="40" alt="">
+            <strong>Instagram</strong>
+            <span>@marvinstudio<wbr>_id</span>
+            <svg class="home-social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+          </a>
+          <a class="home-social-card" href="https://www.tiktok.com/@marvinstudio.id" target="_blank" rel="noopener">
+            <img src="../assets/social/tiktok.svg" width="40" height="40" alt="">
+            <strong>TikTok</strong>
+            <span>@marvinstudio<wbr>.id</span>
+            <svg class="home-social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+          </a>
+          <a class="home-social-card" href="https://www.threads.net/@marvinstudio_id" target="_blank" rel="noopener">
+            <img src="../assets/social/threads.svg" width="40" height="40" alt="">
+            <strong>Threads</strong>
+            <span>@marvinstudio<wbr>_id</span>
+            <svg class="home-social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+          </a>
+        </div>
+
+        <ul class="home-social-topics">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7H8.5A2.5 2.5 0 1 1 11 4.5L12 7Zm0 0h3.5A2.5 2.5 0 1 0 13 4.5L12 7Z"/></svg>Special Programs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l2.4 5.6L18 11l-5.6 2.4L10 19l-2.4-5.6L2 11l5.6-2.4L10 3Zm9 11v6m-3-3h6m-3-15v4m-2-2h4"/></svg>Seasonal Frames</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.7-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.3-8 10-8 10Z"/></svg>Exclusive Updates</li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <marvin-footer id="contact"></marvin-footer>

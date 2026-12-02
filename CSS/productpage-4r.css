@@ -1,0 +1,212 @@
+.product-4r {
+  --product-4r-gutter: clamp(.75rem, 4vw, 2rem);
+  --product-4r-spacing: clamp(2.25rem, 7vw, 5rem);
+  --product-4r-heading-gap: clamp(4px, 1vw, 7px);
+}
+
+.product-4r .home-header {
+  padding-block-end: 0;
+}
+
+.product-4r .product-4r-main {
+  padding-block-end: var(--product-4r-spacing);
+}
+
+.product-4r-hero-image,
+.product-4r-details-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.product-4r-hero-visual {
+  position: relative;
+  width: min(100%, 680px);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.product-4r-hero-visual::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(26px, 7%, 60px);
+  background: linear-gradient(to top, #fff, transparent);
+  pointer-events: none;
+  content: "";
+}
+
+.product-4r-hero-image {
+  /* Crop the blank top edge in proportion to the displayed image width. */
+  margin-block-start: calc(-1 * min(4.3vw, 29px));
+}
+
+.product-4r-intro,
+.product-4r-section {
+  text-align: center;
+}
+
+.product-4r-intro {
+  padding: clamp(2px, .6vw, 6px) var(--product-4r-gutter) clamp(1rem, 4vw, 2rem);
+}
+
+.product-4r-section {
+  margin: var(--product-4r-spacing) var(--product-4r-gutter) 0;
+}
+
+.product-4r-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 3vw, 28px);
+}
+
+.product-4r-details-copy {
+  position: relative;
+  z-index: 1;
+  text-align: start;
+}
+
+.product-4r-details-visual {
+  --details-visible-width: 900;
+  justify-self: end;
+  width: min(180%, 760px);
+  margin-inline-end: calc(-1 * var(--product-4r-gutter));
+  overflow: hidden;
+}
+
+.product-4r-details-visual img {
+  /* Keep the print and trim the baked-in copy and blank right edge. */
+  width: calc(100% * 1086 / var(--details-visible-width));
+  margin-block-start: calc(-100% * 580 / var(--details-visible-width));
+  margin-inline: 0;
+}
+
+.product-4r-panel {
+  padding: clamp(1.75rem, 5.5vw, 3.5rem) clamp(.75rem, 4vw, 2rem);
+  border-radius: clamp(18px, 4vw, 28px);
+  background: #faf8f2;
+}
+
+.product-4r-eyebrow {
+  margin: 0 0 .85rem;
+  font-size: .8125rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.product-4r-intro .product-heading {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.product-4r-section .product-heading {
+  margin: 0;
+  font-size: clamp(1.625rem, 9.5vw, 3.8rem);
+  line-height: .96;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.product-4r-intro .product-heading,
+.product-4r-details-copy .product-heading {
+  font-size: clamp(1.9rem, calc(1.15rem + 4.4vw), 3.75rem);
+}
+
+.product-4r-details-copy .product-heading {
+  text-align: start;
+}
+
+.product-4r .product-intro-rule::after {
+  width: clamp(44px, 12vw, 75px);
+  height: 4px;
+  margin-inline: auto;
+  border-radius: 999px;
+}
+
+:is(.product-4r-intro, .product-4r-details) .product-intro-rule::after {
+  margin-block-start: var(--product-4r-heading-gap);
+}
+
+.product-4r-details-copy .product-intro-rule::after {
+  margin-inline-start: 0;
+}
+
+.product-4r-copy {
+  max-width: 54ch;
+  margin: .85rem auto 0;
+  font-size: clamp(1rem, calc(.93rem + .5vw), 1.375rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+:is(.product-4r-intro, .product-4r-details) .product-4r-copy {
+  margin-block-start: var(--product-4r-heading-gap);
+}
+
+.product-4r-intro .product-4r-copy {
+  font-size: clamp(1rem, calc(.95rem + .45vw), 1.25rem);
+}
+
+.product-4r-details-copy .product-4r-copy {
+  max-width: 34ch;
+  margin-inline: 0;
+  font-size: clamp(.9375rem, calc(.84rem + .45vw), 1.1875rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.product-4r-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2.5vw, 20px);
+  max-width: 720px;
+  margin: clamp(1.25rem, 4vw, 2.25rem) auto 0;
+}
+
+.product-4r-grid figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.product-4r-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-4r-samples img {
+  max-width: 155px;
+  aspect-ratio: 155 / 195;
+  margin-inline: auto;
+  box-shadow: 0 8px 18px #2c21151a;
+  object-fit: contain;
+}
+
+.product-4r-people img {
+  aspect-ratio: 1.4;
+  border-radius: clamp(8px, 2vw, 14px);
+  object-fit: cover;
+}
+
+.product-4r-grid figcaption,
+.product-4r-note {
+  font-size: clamp(.8125rem, 2vw, .9375rem);
+}
+
+.product-4r-grid figcaption {
+  margin-block-start: .6rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.product-4r-note {
+  margin-block: 1rem 0;
+  color: #59534b;
+}
+
+.product-4r .booking-prints {
+  margin-block-start: var(--product-4r-spacing);
+}

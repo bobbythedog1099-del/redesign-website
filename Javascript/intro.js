@@ -119,7 +119,7 @@
     introStyle.remove();
     document.body.replaceWith(document.importNode(home.page.body, true));
     window.scrollTo(0, 0);
-    document.querySelector(".home-logo").focus({ preventScroll: true });
+    document.querySelector(".home-header").focus({ preventScroll: true });
     document.body.append(script);
 
     const homePath = new URL(homeUrl).pathname;

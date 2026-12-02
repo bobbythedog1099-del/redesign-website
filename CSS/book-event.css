@@ -13,8 +13,8 @@ svg{display:block}
 .wrap{max-width:1120px;margin:auto;padding:0 32px}
 header{border-bottom:1px solid var(--line)}
 .head{height:74px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:900;letter-spacing:-.09em;font-size:30px;line-height:1;display:inline-block}
-.logo small{display:block;text-align:center;font-weight:700;font-size:8px;letter-spacing:.31em;margin-top:5px}
+.logo{display:inline-block;width:clamp(96px,20vw,128px);max-width:100%}
+.logo img{display:block;width:100%;height:auto}
 .nav{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:600}
 .nav .current{border-bottom:2px solid #d8c17c;padding:5px 0}
 .menu{display:none;background:none;border:0;padding:10px}
@@ -110,7 +110,6 @@ dialog .btn{width:100%}
 @media(max-width:700px){
 .wrap{padding:0 20px}
 .head{height:62px}
-.logo{font-size:26px}
 .nav{display:none}
 .menu{display:block}
 .hero{text-align:left;padding:40px 0 31px}

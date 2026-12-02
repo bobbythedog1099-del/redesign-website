@@ -14,8 +14,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 header{border-bottom:1px solid var(--line);background:white}
 .headerinner{height:74px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:900;letter-spacing:-.09em;font-size:30px;line-height:1;display:inline-block}
-.logo small{display:block;text-align:center;font-weight:700;font-size:8px;letter-spacing:.31em;margin-top:5px}
+.logo{display:inline-block;width:clamp(96px,20vw,128px);max-width:100%}
+.logo img{display:block;width:100%;height:auto}
 .headlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:600}
 .menubtn{border:0;background:none;padding:8px;display:flex;align-items:center}
 .headmenu{position:relative}
@@ -39,7 +39,7 @@ h3{font-size:19px;letter-spacing:-.03em;line-height:1.25}
 .artfoot{position:absolute;bottom:17px;right:20px;font-size:9px;letter-spacing:.13em;color:#746d5c}
 .backpass{width:240px;height:203px;border-radius:13px;position:absolute;background:#fffdf6;border:1px solid #ddd1a7;box-shadow:8px 14px 26px #7c71422b;transform:translate(30px,0) rotate(10deg)}
 .passart{width:255px;min-height:204px;padding:22px;background:linear-gradient(140deg,#fff3c3,#e7d28d 56%,#f5e6a8 78%,#c9b273);border:1px solid #d2bc79;border-radius:13px;transform:rotate(-9deg);position:relative;z-index:1;box-shadow:8px 17px 27px #7f6d3c43}
-.passart .logo{font-size:26px}
+.passart .logo{width:92px}
 .passname{font-size:41px;line-height:.94;letter-spacing:-.06em;margin:23px 0 17px;font-weight:650}
 .passname em{font-family:Georgia;font-weight:400}
 .passstrip{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed #9c8b56;padding-top:12px;font-size:9px;letter-spacing:.08em;font-weight:650}
@@ -212,3 +212,105 @@ summary{font-size:14px}
 body>*:not(dialog){display:none!important}
 dialog{position:static;width:100%;max-height:none;box-shadow:none;border:0}
 dialog .btn,dialog .close{display:none}}
+
+.digicam {
+  --digicam-gap: clamp(8px, 1.5vw, 14px);
+  margin-block: 0 clamp(2rem, 6vw, 4rem);
+  padding-block: clamp(1.5rem, 5vw, 3rem) clamp(.75rem, 3vw, 1.5rem);
+  border-radius: clamp(18px, 4vw, 26px);
+  background: var(--cream);
+}
+
+.digicam-intro {
+  padding-inline: clamp(12px, 4vw, 28px);
+  text-align: center;
+}
+
+.digicam-intro h2 {
+  font-size: clamp(1.75rem, 4.8vw, 2.875rem);
+  text-wrap: balance;
+}
+
+.digicam-intro p {
+  max-width: 54ch;
+  margin: .7rem auto 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+}
+
+.digicam-intro .digicam-toggle {
+  min-height: 44px;
+  margin-top: .85rem;
+  padding: .4rem .9rem;
+  font-size: .875rem;
+}
+
+.digicam-gallery {
+  display: grid;
+  gap: var(--digicam-gap);
+  margin-block-start: clamp(.85rem, 3vw, 1.5rem);
+}
+
+.digicam-row {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.digicam-track {
+  display: flex;
+  width: max-content;
+  gap: var(--digicam-gap);
+  padding: 6px var(--digicam-gap) 10px 0;
+}
+
+.digicam-photo {
+  flex: none;
+  width: clamp(116px, 35vw, 230px);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--white);
+  box-shadow: 0 4px 8px #2c21151a;
+}
+
+.digicam-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 5px;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digicam-photo[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+dialog.digicam-preview {
+  position: fixed;
+  width: min(760px, calc(100% - 28px));
+  padding: .5rem;
+}
+
+.digicam-preview img {
+  display: block;
+  width: 100%;
+  max-height: calc(86vh - 44px);
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.digicam-close {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 .25rem auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream);
+  font-size: 1.5rem;
+}

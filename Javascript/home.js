@@ -307,3 +307,19 @@ new IntersectionObserver(([entry]) => {
     lastPhotoFrame = undefined;
   }
 }).observe(photoCollage);
+
+const socialPanel = document.querySelector(".home-social-panel");
+if (socialPanel?.animate && "IntersectionObserver" in window) {
+  const socialMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const socialObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    socialObserver.disconnect();
+    if (socialMotion.matches) return;
+
+    socialPanel.animate(
+      [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 360, easing: "ease-out" }
+    );
+  }, { threshold: 0.1 });
+  socialObserver.observe(socialPanel);
+}
