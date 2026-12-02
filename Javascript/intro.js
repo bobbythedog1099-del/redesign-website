@@ -4,6 +4,7 @@
   const holdCue = document.querySelector(".hold-cue");
   const introStyle = document.querySelector('link[rel="stylesheet"]');
   const homeUrl = holdCue.href;
+  const homePath = new URL(homeUrl).pathname;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const holdDuration = 1200;
   const introEvents = new AbortController();
@@ -34,31 +35,27 @@
       if (!response.ok) throw new Error("Could not load the home view.");
 
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
-      const stylePath = page.querySelector('link[rel="stylesheet"]')?.getAttribute("href");
-      const scriptPath = page.querySelector("script[data-home-entry]")?.getAttribute("src");
-      if (!page.body.classList.contains("home") || !stylePath || !scriptPath) {
+      const mainStyle = page.querySelector('link[rel="stylesheet"]');
+      const entryPaths = [...page.querySelectorAll("script[data-home-entry][src]")];
+      if (!page.body.classList.contains("home") || !mainStyle) {
         throw new Error("Home view resources are incomplete.");
       }
 
-      const style = document.createElement("link");
-      style.rel = "stylesheet";
-      style.href = new URL(stylePath, homeUrl);
-      style.media = "not all";
-      const styleReady = new Promise((resolve, reject) => {
-        style.addEventListener("load", resolve, { once: true });
-        style.addEventListener("error", reject, { once: true });
-      });
-      document.head.append(style);
-
-      const scriptUrl = new URL(scriptPath, homeUrl);
-      const preload = document.createElement("link");
-      preload.rel = "preload";
-      preload.as = "script";
-      preload.href = scriptUrl;
-      document.head.append(preload);
-
-      await styleReady;
-      return { page, style, scriptUrl };
+      const styles = await Promise.all(
+        [mainStyle, ...page.querySelectorAll("link[data-home-style]")].map(resource => {
+          const style = document.createElement("link");
+          style.rel = "stylesheet";
+          style.href = new URL(resource.getAttribute("href"), homeUrl);
+          style.media = "not all";
+          const ready = new Promise((resolve, reject) => {
+            style.addEventListener("load", () => resolve(style), { once: true });
+            style.addEventListener("error", reject, { once: true });
+          });
+          document.head.append(style);
+          return ready;
+        })
+      );
+      return { page, styles, entryPaths };
     }).catch(() => null);
     return homeRequest;
   }
@@ -67,6 +64,7 @@
     if (entering) return;
     entering = true;
     unlockBookingAudio();
+    window.marvinPageGallery?.prepare();
     holdCue.textContent = "Opening…";
     holdCue.setAttribute("aria-label", "Opening Marvin Studio");
 
@@ -97,35 +95,49 @@
     const home = await prepareHome();
 
     if (!home) {
-      window.location.assign(homeUrl);
+      navigateHome();
       return;
     }
 
+    if (window.marvinPageGallery) window.marvinPageGallery.replacePage(homeUrl, () => mountHome(home));
+    else mountHome(home);
+  }
+
+  function navigateHome() {
+    if (window.marvinPageGallery) window.marvinPageGallery.navigate(homeUrl);
+    else window.location.assign(homeUrl);
+  }
+
+  function mountHome(home) {
     try {
       history.pushState(null, "", homeUrl);
     } catch {
-      window.location.assign(homeUrl);
+      navigateHome();
       return;
     }
-
-    const script = document.createElement("script");
-    script.src = home.scriptUrl;
-    script.addEventListener("error", () => window.location.reload(), { once: true });
 
     introEvents.abort();
     rotation?.cancel();
     document.title = home.page.title;
-    home.style.media = "all";
+    for (const style of home.styles) style.media = "all";
     introStyle.remove();
     document.body.replaceWith(document.importNode(home.page.body, true));
     window.scrollTo(0, 0);
-    document.querySelector(".home-header").focus({ preventScroll: true });
-    document.body.append(script);
+    document.getElementById("home-masthead")?.focus({ preventScroll: true });
 
-    const homePath = new URL(homeUrl).pathname;
-    window.addEventListener("popstate", () => {
-      if (location.pathname !== homePath) window.location.reload();
-    });
+    const entries = home.entryPaths.map(resource => new Promise(resolve => {
+      const entry = document.createElement("script");
+      entry.async = false;
+      entry.src = new URL(resource.getAttribute("src"), homeUrl);
+      entry.addEventListener("load", resolve, { once: true });
+      entry.addEventListener("error", () => {
+        resolve();
+        window.location.reload();
+      }, { once: true });
+      document.head.append(entry);
+    }));
+
+    return Promise.all(entries);
   }
 
   function resetCue() {
@@ -137,6 +149,7 @@
     if (hold || entering) return;
     hold = input;
     hero.classList.add("is-holding");
+    window.marvinPageGallery?.prepare();
     prepareHome();
 
     if (reducedMotion.matches || !grid.animate) {
@@ -237,6 +250,10 @@
   }, options);
 
   window.addEventListener("blur", cancelHold, options);
+  window.addEventListener("popstate", () => {
+    const isHomeRoute = location.pathname === homePath;
+    if (isHomeRoute !== document.body.classList.contains("home")) window.location.reload();
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancelHold();
   }, options);

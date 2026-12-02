@@ -1,0 +1,424 @@
+.home-booking {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  align-items: start;
+  overflow: hidden;
+  overflow: clip;
+  padding-block: clamp(10px, 2.2%, 26px) clamp(22px, 5.5%, 48px);
+  background: #fff;
+  color: #080808;
+}
+
+.home-booking-copy {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  width: 31%;
+  margin-left: 5.4%;
+  margin-top: 1.15%;
+  pointer-events: none;
+}
+
+.home-booking-copy h2 {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 .6em;
+  font-family: Impact, "Arial Narrow", "Arial Black", sans-serif;
+  font-size: clamp(1.95rem, 8.75vw, 6.45rem);
+  font-size: clamp(1.95rem, 8.75cqi, 6.45rem);
+  font-weight: 900;
+  line-height: .86;
+  letter-spacing: -.037em;
+  text-transform: uppercase;
+  transform: rotate(-4.5deg) skewX(-10deg);
+  transform-origin: left center;
+  white-space: nowrap;
+}
+
+.home-booking-copy h2::after {
+  position: absolute;
+  right: 6%;
+  bottom: -.23em;
+  left: 5%;
+  height: .11em;
+  border-radius: 100% 32% 38% 45%;
+  background: #ffd200;
+  transform: rotate(-3deg);
+  content: "";
+}
+
+.home-booking-copy p {
+  width: 77%;
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(.75rem, 1.85cqi, 1.32rem);
+  line-height: 1.32;
+}
+
+.home-booking-printer {
+  grid-area: 1 / 1;
+  justify-self: end;
+  position: relative;
+  width: 73%;
+  margin-inline-end: .5%;
+  aspect-ratio: 1.3;
+}
+
+.home-printer-artwork {
+  --printer-image: url("../assets/universal/MARVIN%20Premium%20Silver%20Printer%20-%20Grounded.png");
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  /* The first visible part of the supplied square PNG is 20.65% from its top. */
+  margin-top: -20.65%;
+}
+
+.home-printer-shell {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.home-printer-artwork::before,
+.home-printer-artwork::after {
+  position: absolute;
+  inset: 0;
+  background: var(--printer-image) center / 100% 100% no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.home-printer-artwork::before {
+  /* Dim only the baked LED for the standby pulse. */
+  z-index: 1;
+  clip-path: polygon(22.5% 39.55%, 67.6% 37.43%, 67.6% 38.2%, 22.5% 40.45%);
+  filter: brightness(.72);
+  opacity: 0;
+}
+
+.home-printer-artwork::after {
+  /* Repeat the original lip pixels over the paper's insertion edge. */
+  z-index: 2;
+  clip-path: polygon(9% 43.2%, 78% 41.26%, 78% 45.31%, 9% 47.25%);
+}
+
+.home-printer-prints {
+  position: absolute;
+  z-index: 1;
+  top: 46.97%;
+  left: 12.36%;
+  width: 63.08%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 4.4%;
+  transform: skewY(-1.6deg);
+  transform-origin: 0 0;
+  clip-path: inset(0 -35% -30%);
+  pointer-events: none;
+}
+
+.home-printer-feed {
+  /* Horizontal travel follows each card's centerline over the 122% feed. */
+  --paper-feed-offset: 29%;
+  --booking-card-delay: 0ms;
+  min-width: 0;
+}
+
+.home-printer-feed + .home-printer-feed {
+  --paper-feed-offset: 4.5%;
+  --booking-card-delay: 300ms;
+}
+
+.home-booking-photo {
+  --paper-perspective: perspective(105cqi) skewX(-9deg) rotateX(35deg);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .34em;
+  aspect-ratio: .66;
+  min-width: 0;
+  padding: .55em .41em .95em;
+  border-radius: 1px 1px 2px 2px;
+  background: linear-gradient(#c5c2bf 0, #fff 12%, #fff 89%, #f6f4f1 99%, #dad8d6);
+  color: #080808;
+  font: 900 clamp(.75rem, 3vw, 1.9rem)/1.02 Impact, "Arial Narrow", "Arial Black", sans-serif;
+  font-size: clamp(.75rem, 3cqi, 1.9rem);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: var(--paper-perspective);
+  transform-origin: 50% 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-printer-feed + .home-printer-feed .home-booking-photo {
+  --paper-perspective: perspective(120cqi) skewX(-1.4deg) rotateX(34deg);
+}
+
+.home-booking-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.home-booking-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: .25em;
+  padding-bottom: .27em;
+  background: linear-gradient(#ffd200, #ffd200) left bottom / 75% .135em no-repeat;
+  text-align: start;
+}
+
+.home-booking-label {
+  display: block;
+  width: max-content;
+}
+
+.home-booking-label,
+.home-booking-subtitle {
+  letter-spacing: -.025em;
+  transform: skewX(-6deg);
+  transform-origin: left bottom;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-booking-subtitle {
+  color: #444444;
+  font-size: .68em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.home-booking-photo:focus-visible {
+  outline: 2px solid #14121a;
+  outline-offset: -3px;
+}
+
+.home-booking-flight {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  touch-action: none;
+}
+
+.home-booking-flight-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+}
+
+.home-booking-flight > .home-booking-photo {
+  position: absolute;
+  border-radius: calc(var(--flight-scale) * 1px) calc(var(--flight-scale) * 1px)
+    calc(var(--flight-scale) * 2px) calc(var(--flight-scale) * 2px);
+  transform: none;
+  transform-origin: 0 0;
+  font-size: var(--flight-font-size);
+  pointer-events: none;
+}
+
+.home-booking::before {
+  position: absolute;
+  z-index: -1;
+  bottom: 15%;
+  left: -10%;
+  width: 80%;
+  height: clamp(26px, 6.4cqi, 76px);
+  background:
+    repeating-linear-gradient(90deg, #fff 0 1.05cqi, transparent 1.05cqi 2.4cqi) left 9% top 12% / 100% 15% no-repeat,
+    repeating-linear-gradient(90deg, #fff 0 1.05cqi, transparent 1.05cqi 2.4cqi) left 9% bottom 12% / 100% 15% no-repeat,
+    url("../assets/collage/ikea/webp/thumbnails/20.webp") 17% 45% / 27% 61% no-repeat,
+    url("../assets/collage/ikea/webp/thumbnails/104.webp") 57% 40% / 27% 61% no-repeat,
+    #141414;
+  filter: grayscale(1);
+  mask-image: linear-gradient(90deg, #000 19%, #000c 47%, transparent 90%);
+  opacity: .53;
+  transform: rotate(-17deg);
+  pointer-events: none;
+  content: "";
+}
+
+@media (480px < width <= 520px) {
+  .home-booking-label,
+  .home-booking-subtitle {
+    transform: skewX(-6deg) scaleX(.91);
+  }
+}
+
+@media (max-width: 480px) {
+  .home-booking {
+    /* The printer artwork and its paper grow from the 375px composition. */
+    --booking-unit: calc(100cqi / 375);
+    /* Give the description room above the film on narrower screens. */
+    padding-block: 4.8% calc(100% * 34 / 375 + max(0px, (375px - 100%) * .16));
+  }
+
+  .home-booking-copy {
+    width: calc(155 * var(--booking-unit));
+    margin-left: calc(20 * var(--booking-unit));
+    margin-top: 0;
+  }
+
+  .home-booking-copy h2 {
+    margin-bottom: .55em;
+    font-size: clamp(34px, calc(40 * var(--booking-unit)), 51px);
+    letter-spacing: -.05em;
+    transform: rotate(-4.5deg) skewX(-9deg) scaleX(.87);
+  }
+
+  .home-booking-copy h2::after {
+    left: 6%;
+    right: 9%;
+    height: var(--home-master-underline, 4px);
+    border-radius: 70% 50% 45% 60%;
+  }
+
+  .home-booking-copy p {
+    width: calc(108 * var(--booking-unit));
+    margin-inline-start: calc(-2 * var(--booking-unit));
+    font-size: clamp(12px, calc(13 * var(--booking-unit)), 15px);
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+
+  .home-booking-printer {
+    width: 70.5%;
+    margin-inline-end: -2.4%;
+    margin-top: 0;
+    aspect-ratio: 1.45;
+  }
+
+  .home-printer-accents,
+  .home-printer-accents::before,
+  .home-printer-accents::after {
+    position: absolute;
+    width: calc(2.5 * var(--booking-unit));
+    border-radius: calc(3 * var(--booking-unit));
+    background: #ffd200;
+    pointer-events: none;
+  }
+
+  .home-printer-accents {
+    z-index: 1;
+    top: calc(-9 * var(--booking-unit));
+    right: calc(27 * var(--booking-unit));
+    height: calc(14 * var(--booking-unit));
+    transform: rotate(39deg);
+  }
+
+  .home-printer-accents::before,
+  .home-printer-accents::after {
+    height: calc(12 * var(--booking-unit));
+    content: "";
+  }
+
+  .home-printer-accents::before {
+    right: calc(7 * var(--booking-unit));
+    top: 0;
+    transform: rotate(-24deg);
+  }
+
+  .home-printer-accents::after {
+    left: calc(7 * var(--booking-unit));
+    top: var(--booking-unit);
+    transform: rotate(27deg);
+  }
+
+  .home-printer-prints {
+    top: 48.25%;
+    left: 14.2%;
+    width: auto;
+    grid-template-columns: repeat(2, calc(80 * var(--booking-unit)));
+    gap: calc(10 * var(--booking-unit));
+    clip-path: inset(0 -35% -30% -48%);
+  }
+
+  .home-booking-photo {
+    aspect-ratio: 2 / 3;
+    gap: .3em;
+    padding: .4em .3em 1em;
+    background: #fff;
+    font-size: clamp(9px, calc(10 * var(--booking-unit)), 13px);
+  }
+
+  .home-booking-photo img {
+    object-position: center 40%;
+  }
+
+  .home-booking-elevation .home-booking-photo img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  .home-booking-caption {
+    padding-bottom: .4em;
+    background-size: 77% .2em;
+  }
+
+  .home-booking-label,
+  .home-booking-subtitle {
+    font-style: italic;
+    transform: none;
+  }
+
+  .home-booking-subtitle {
+    font-size: max(.68em, calc(6.8px * var(--flight-scale, 1)));
+  }
+
+  .home-booking::before {
+    bottom: calc(16 * var(--booking-unit));
+    width: 90%;
+    height: calc(38 * var(--booking-unit));
+    mask-image: linear-gradient(90deg, #000 42%, #000c 62%, transparent 91%);
+    opacity: .77;
+    transform: rotate(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-booking[data-print-state="waiting"] .home-printer-artwork::before {
+    animation: home-printer-standby 3.5s ease-in-out infinite;
+  }
+
+  .home-booking[data-print-state="waiting"] .home-printer-feed {
+    transform: translate(var(--paper-feed-offset), -122%);
+  }
+
+  .home-booking[data-print-state="printing"] .home-printer-feed {
+    animation: home-booking-feed 2.8s cubic-bezier(.34, .08, .35, 1) var(--booking-card-delay) both;
+  }
+
+  .home-booking[data-print-state="ready"] .home-booking-elevation {
+    animation: home-booking-elevate 3.5s ease-in-out var(--booking-card-delay) infinite;
+  }
+}
+
+@keyframes home-printer-standby {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 0; }
+}
+
+@keyframes home-booking-feed {
+  /* Feed along the paper's lean so its leading edge stays in its slot lane. */
+  from { transform: translate(var(--paper-feed-offset), -122%); }
+  to { transform: translate(0, 0); }
+}
+
+@keyframes home-booking-elevate {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.025); }
+}

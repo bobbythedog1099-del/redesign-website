@@ -4,218 +4,212 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Through Our Lens | Marvin Studio</title>
-  <link rel="stylesheet" href="../CSS/home.css?v=75">
+  <link rel="stylesheet" href="../CSS/home.css?v=91">
   <link rel="stylesheet" href="../CSS/scrollbars.css">
-  <script src="../Javascript/booking-audio.js?v=6" defer></script>
+  <link rel="stylesheet" href="../CSS/page-gallery.css">
+  <link rel="stylesheet" href="../CSS/page-gallery-transition.css">
+  <script src="../Javascript/page-gallery-scene.js"></script>
+  <script src="../Javascript/page-gallery.js"></script>
+  <link rel="stylesheet" href="../CSS/home-booking.css?v=29" data-home-style>
+  <link rel="stylesheet" href="../CSS/home-formats.css?v=3" data-home-style>
+  <link rel="stylesheet" href="../CSS/home-social.css?v=3" data-home-style>
   <script src="../Javascript/site-footer.js" defer></script>
-  <script src="../Javascript/home.js?v=26" data-home-entry defer></script>
+  <script src="../Javascript/booking-audio.js?v=6" defer></script>
+  <script src="../Javascript/home-cinema.js" data-home-entry defer></script>
+  <script src="../Javascript/home-booking.js?v=6" data-home-entry defer></script>
 </head>
 <body class="home">
-  <header class="home-header" tabindex="-1">
-    <a class="home-logo" href="../index.html" aria-label="Marvin Studio intro">
+  <header class="home-masthead" id="home-masthead" tabindex="-1">
+    <a class="home-masthead-logo" href="home.html" aria-label="Marvin Studio home">
       <img src="../assets/universal/marvin-logo-lossless.webp" alt="Marvin Studio" width="1788" height="648">
     </a>
-    <details class="home-menu">
-      <summary aria-label="Navigation menu">
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </summary>
-      <nav aria-label="Main navigation">
-        <a href="home.html" aria-current="page">Home</a>
-        <a href="book-session.html">Foto di Studio</a>
-        <a href="book-event.html">Booking acara</a>
-      </nav>
-    </details>
+    <button class="home-master-menu-trigger" type="button" popovertarget="home-master-menu" aria-label="Navigation menu">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="home-master-menu" id="home-master-menu" aria-label="Main navigation" popover>
+      <a href="home.html" aria-current="page">Home</a>
+      <a href="book-session.html" lang="id">Foto di Studio</a>
+      <a href="book-event.html" lang="id">Booking Acara</a>
+    </nav>
   </header>
-
-  <main>
-    <section class="viewfinder" id="through-our-lens" aria-labelledby="lens-title">
-      <div class="viewfinder-track">
-        <video class="viewfinder-video" src="../assets/viewfindervideo/wedding-billy.mp4" poster="../assets/viewfindervideo/preview-img-billywedding.jpg" preload="metadata" playsinline aria-label="Billy’s Wedding" data-caption="Wedding Photobooth"></video>
-        <video class="viewfinder-video" src="../assets/viewfindervideo/ikea.mp4" poster="../assets/viewfindervideo/preview-img-ikea.jpg" preload="metadata" playsinline aria-label="IKEA" data-caption="Event highlight" aria-hidden="true"></video>
-      </div>
-
-      <div class="viewfinder-frame" aria-hidden="true"></div>
-      <div class="camera-status" aria-hidden="true">
-        <span class="camera-rec">REC</span>
-      </div>
-
-      <h1 id="lens-title" class="lens-title">Through <em>Our Lens</em></h1>
-
-      <div class="focus-frame">
-        <button class="camera-play" type="button" aria-label="Play Billy’s Wedding"></button>
-      </div>
-
-      <footer class="camera-footer">
-        <div class="camera-caption">
-          <div>
-            <h2 aria-live="polite">Billy’s Wedding</h2>
-            <p>Wedding Photobooth</p>
+  <main class="home-landing">
+    <section class="home-event-hero" aria-label="Events, captured in motion">
+      <div class="home-hero-poster">
+        <img class="home-hero-scene" src="../assets/universal/events-in-motion-scene.webp"
+          data-pending data-fallback="../assets/universal/events-in-motion-hero.png"
+          width="1086" height="1448" fetchpriority="high"
+          alt="Real people. Real events. In motion. A portrait in sunglasses against a diagonal filmstrip.">
+        <noscript>
+          <img class="home-hero-scene" src="../assets/universal/events-in-motion-hero.png"
+            width="1086" height="1448" alt="Real people. Real events. In motion.">
+        </noscript>
+        <div class="home-tablet-anchor" hidden>
+          <div class="home-tablet-float">
+            <button class="home-tablet-trigger" type="button" aria-label="Play Billy’s Wedding" aria-haspopup="dialog">
+              <span class="home-tablet-art" aria-hidden="true">
+                <img class="home-tablet-frame" src="../assets/universal/events-in-motion-tablet.webp" width="960" height="656" alt="" draggable="false">
+                <span class="home-tablet-screen">
+                  <img class="home-tablet-preview" src="../assets/universal/events-in-motion-billy.webp" alt="" draggable="false">
+                  <span class="home-tablet-viewfinder"></span>
+                  <span class="home-tablet-play"></span>
+                </span>
+              </span>
+            </button>
           </div>
-          <span class="camera-time">00:00</span>
         </div>
-        <div class="camera-controls">
-          <div class="camera-navigation">
-            <button class="camera-arrow camera-prev" type="button" aria-label="Previous video" aria-disabled="true">←</button>
-            <button class="camera-arrow camera-next" type="button" aria-label="Next video">→</button>
-            <span class="camera-count">01 / 02</span>
-          </div>
-          <button class="camera-fullscreen" type="button" hidden>Full Screen</button>
+      </div>
+      <div class="home-event-selection" inert>
+        <div class="home-event-caption" aria-live="polite" aria-atomic="true">
+          <h2>Billy’s Wedding</h2>
+          <p>Wedding Photobooth</p>
         </div>
-        <p class="camera-fullscreen-status" role="status"></p>
-      </footer>
+        <div class="home-event-stepper" aria-label="Select event">
+          <span class="home-event-count" aria-hidden="true">01 / 02</span>
+          <button type="button" data-step="-1" aria-label="Previous event" aria-disabled="true">←</button>
+          <button type="button" data-step="1" aria-label="Next event">→</button>
+        </div>
+      </div>
     </section>
-
-    <div class="gallery-panel">
-      <section class="photo-collage" id="photo-strip" aria-label="Event photo collage">
-        <div class="photo-row photo-row--right" tabindex="0" role="region" aria-label="Scrollable event photos, first row">
-          <div class="photo-track">
-            <ul class="photo-strip">
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/3.webp" data-full-src="../assets/collage/ikea/webp/gallery/3.webp" width="1600" height="1201" alt="IKEA event photo 1" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/8.webp" data-full-src="../assets/collage/ikea/webp/gallery/8.webp" width="1600" height="1201" alt="IKEA event photo 3" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/20.webp" data-full-src="../assets/collage/ikea/webp/gallery/20.webp" width="1600" height="1201" alt="IKEA event photo 5" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/24.webp" data-full-src="../assets/collage/ikea/webp/gallery/24.webp" width="1600" height="1201" alt="IKEA event photo 7" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/47.webp" data-full-src="../assets/collage/ikea/webp/gallery/47.webp" width="1600" height="1067" alt="IKEA event photo 9" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/72.webp" data-full-src="../assets/collage/ikea/webp/gallery/72.webp" width="1600" height="1067" alt="IKEA event photo 11" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/91.webp" data-full-src="../assets/collage/ikea/webp/gallery/91.webp" width="1600" height="1067" alt="IKEA event photo 13" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/102.webp" data-full-src="../assets/collage/ikea/webp/gallery/102.webp" width="1600" height="1067" alt="IKEA event photo 15" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/121.webp" data-full-src="../assets/collage/ikea/webp/gallery/121.webp" width="1600" height="1067" alt="IKEA event photo 17" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/138.webp" data-full-src="../assets/collage/ikea/webp/gallery/138.webp" width="1600" height="1067" alt="IKEA event photo 19" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/181.webp" data-full-src="../assets/collage/ikea/webp/gallery/181.webp" width="1600" height="1067" alt="IKEA event photo 21" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/1000001906.webp" data-full-src="../assets/collage/ikea/webp/gallery/1000001906.webp" width="3024" height="4032" alt="IKEA event photo 23" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/IMG_8437.webp" data-full-src="../assets/collage/ikea/webp/gallery/IMG_8437.webp" width="3024" height="4032" alt="IKEA event photo 25" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/IMG_8641.webp" data-full-src="../assets/collage/ikea/webp/gallery/IMG_8641.webp" width="1144" height="1526" alt="IKEA event photo 27" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-            </ul>
-          </div>
-        </div>
-        <div class="photo-row photo-row--left" tabindex="0" role="region" aria-label="Scrollable event photos, second row">
-          <div class="photo-track">
-            <ul class="photo-strip">
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/4.webp" data-full-src="../assets/collage/ikea/webp/gallery/4.webp" width="1600" height="1201" alt="IKEA event photo 2" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/17.webp" data-full-src="../assets/collage/ikea/webp/gallery/17.webp" width="1600" height="1201" alt="IKEA event photo 4" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/21.webp" data-full-src="../assets/collage/ikea/webp/gallery/21.webp" width="1600" height="1201" alt="IKEA event photo 6" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/40.webp" data-full-src="../assets/collage/ikea/webp/gallery/40.webp" width="1600" height="1201" alt="IKEA event photo 8" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/55.webp" data-full-src="../assets/collage/ikea/webp/gallery/55.webp" width="1600" height="1067" alt="IKEA event photo 10" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/81.webp" data-full-src="../assets/collage/ikea/webp/gallery/81.webp" width="1600" height="1067" alt="IKEA event photo 12" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/100.webp" data-full-src="../assets/collage/ikea/webp/gallery/100.webp" width="1600" height="1067" alt="IKEA event photo 14" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/104.webp" data-full-src="../assets/collage/ikea/webp/gallery/104.webp" width="1600" height="1067" alt="IKEA event photo 16" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/123.webp" data-full-src="../assets/collage/ikea/webp/gallery/123.webp" width="1600" height="1067" alt="IKEA event photo 18" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/179.webp" data-full-src="../assets/collage/ikea/webp/gallery/179.webp" width="1600" height="1067" alt="IKEA event photo 20" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/257.webp" data-full-src="../assets/collage/ikea/webp/gallery/257.webp" width="1600" height="1067" alt="IKEA event photo 22" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/IMG_8363.webp" data-full-src="../assets/collage/ikea/webp/gallery/IMG_8363.webp" width="2883" height="3844" alt="IKEA event photo 24" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-              <li><button class="photo-open" type="button" aria-haspopup="dialog"><img src="../assets/collage/ikea/webp/thumbnails/IMG_8549.webp" data-full-src="../assets/collage/ikea/webp/gallery/IMG_8549.webp" width="3024" height="4032" alt="IKEA event photo 26" loading="lazy" decoding="async"><span class="photo-camera" aria-hidden="true"></span></button></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="booking-prints" id="booking" aria-labelledby="booking-heading">
-        <h2 class="booking-heading" id="booking-heading">Book us</h2>
-        <span class="booking-midpoint" aria-hidden="true"></span>
-        <div class="print-slot">
-          <a class="booking-print booking-session-link" href="book-session.html">
-            <img src="../assets/universal/print-session.png" alt="">
-            <span class="booking-print-label"><strong>Studio Experience</strong><small lang="id">Foto di Studio</small></span>
-          </a>
-        </div>
-        <div class="print-slot">
-          <a class="booking-print" href="book-event.html">
-            <img src="../assets/universal/print-event.png" alt="">
-            <span class="booking-print-label"><strong>Event Experience</strong><small lang="id">Booking Acara</small></span>
-          </a>
-        </div>
-      </section>
-
-      <section class="photo-formats" aria-labelledby="photo-formats-title">
-        <h2 class="product-heading product-intro-rule" id="photo-formats-title">Photo Formats</h2>
-
-        <div class="photo-formats-grid">
-          <a class="photo-formats-row photo-formats-row--xl white-frame" id="xl-strip" href="productpage-xlstrip.html" aria-labelledby="xl-strip-title">
-            <div class="photo-formats-media">
-              <img src="../assets/photo_format/marvin-xl-strip.webp" alt="XL Strip with four photo poses" width="1536" height="2048" loading="lazy" decoding="async">
-            </div>
-            <div class="photo-formats-copy">
-              <h3 id="xl-strip-title">XL Strip</h3>
-              <p>Carry your moments, make a statement.</p>
-            </div>
-          </a>
-
-          <a class="photo-formats-row photo-formats-row--mini-tote white-frame" href="productpage-minitote.html" aria-labelledby="mini-tote-title">
-            <div class="photo-formats-media">
-              <img src="../assets/viewfindervideo/preview-img-billywedding.jpg" alt="Billy’s wedding photo" width="4284" height="5712" loading="lazy" decoding="async">
-            </div>
-            <div class="photo-formats-copy">
-              <h3 id="mini-tote-title">Mini Tote</h3>
-              <p>Two photos in a clear carry tote.</p>
-            </div>
-          </a>
-
-          <a class="photo-formats-row photo-formats-row--4r white-frame" href="productpage-4r.html" aria-labelledby="format-4r-title">
-            <div class="photo-formats-media">
-              <img src="../assets/product-section/4r/hero.png" alt="A model holding a classic 4R photo print" width="982" height="1602" loading="lazy" decoding="async">
-            </div>
-            <div class="photo-formats-copy">
-              <h3 id="format-4r-title">4R</h3>
-              <p>One favorite shot in a classic print.</p>
-            </div>
-          </a>
-        </div>
-      </section>
-    </div>
-
-    <section class="home-social" aria-labelledby="home-social-title">
-      <div class="home-social-panel">
-        <header class="home-social-intro">
-          <p class="home-social-eyebrow">THERE'S ALWAYS SOMETHING NEW</p>
-          <h2 class="product-heading" id="home-social-title">Stay in the frame.</h2>
-          <p class="home-social-description">From special programs to limited-edition holiday frames, there's always something exciting happening at MARVIN. Follow us and don't miss a moment.</p>
-        </header>
-
-        <div class="home-social-cards">
-          <a class="home-social-card" href="https://www.instagram.com/marvinstudio_id/" target="_blank" rel="noopener">
-            <img src="../assets/social/instagram.svg" width="40" height="40" alt="">
-            <strong>Instagram</strong>
-            <span>@marvinstudio<wbr>_id</span>
-            <svg class="home-social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
-          </a>
-          <a class="home-social-card" href="https://www.tiktok.com/@marvinstudio.id" target="_blank" rel="noopener">
-            <img src="../assets/social/tiktok.svg" width="40" height="40" alt="">
-            <strong>TikTok</strong>
-            <span>@marvinstudio<wbr>.id</span>
-            <svg class="home-social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
-          </a>
-          <a class="home-social-card" href="https://www.threads.net/@marvinstudio_id" target="_blank" rel="noopener">
-            <img src="../assets/social/threads.svg" width="40" height="40" alt="">
-            <strong>Threads</strong>
-            <span>@marvinstudio<wbr>_id</span>
-            <svg class="home-social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
-          </a>
-        </div>
-
-        <ul class="home-social-topics">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7H8.5A2.5 2.5 0 1 1 11 4.5L12 7Zm0 0h3.5A2.5 2.5 0 1 0 13 4.5L12 7Z"/></svg>Special Programs</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l2.4 5.6L18 11l-5.6 2.4L10 19l-2.4-5.6L2 11l5.6-2.4L10 3Zm9 11v6m-3-3h6m-3-15v4m-2-2h4"/></svg>Seasonal Frames</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.7-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.3-8 10-8 10Z"/></svg>Exclusive Updates</li>
-        </ul>
+    <section class="home-booking" id="booking" aria-labelledby="booking-heading">
+      <div class="home-booking-copy">
+        <h2 id="booking-heading">Book<br>with us.</h2>
+        <p>From personal sessions to large-scale events, we’ve got you covered.</p>
       </div>
+      <div class="home-booking-printer">
+        <span class="home-printer-accents" aria-hidden="true"></span>
+        <div class="home-printer-artwork">
+          <img class="home-printer-shell" src="../assets/universal/MARVIN%20Premium%20Silver%20Printer%20-%20Grounded.png"
+            width="1254" height="1254" alt="" draggable="false">
+          <div class="home-printer-prints">
+            <div class="home-printer-feed">
+              <div class="home-booking-elevation">
+                <a class="home-booking-photo" href="book-session.html">
+                  <img src="../assets/universal/book-event2.png" alt="" width="1122" height="1402" fetchpriority="low">
+                  <span class="home-booking-caption">
+                    <span class="home-booking-label">Book a session</span>
+                    <span class="home-booking-subtitle" lang="id">Foto di Studio</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+            <div class="home-printer-feed">
+              <div class="home-booking-elevation">
+                <a class="home-booking-photo" href="book-event.html">
+                  <img src="../assets/universal/book-session2.png" alt="" width="1122" height="1402" fetchpriority="low">
+                  <span class="home-booking-caption">
+                    <span class="home-booking-label">Book an event</span>
+                    <span class="home-booking-subtitle" lang="id">Booking Acara</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="home-formats" aria-labelledby="photo-formats-title">
+      <h2 id="photo-formats-title">Our Formats</h2>
+      <article class="home-format home-format--xl">
+        <div class="home-format-art">
+          <img src="../assets/photo_format/xlstrip.png" width="1086" height="1448"
+            alt="A model holding an extra-long black-and-white photo strip" loading="lazy" decoding="async">
+        </div>
+        <div class="home-format-copy">
+          <h3>XL<br>Strip.</h3>
+          <p>Big moments deserve bigger memories.</p>
+          <a href="productpage-xlstrip.html" aria-label="Explore XL Strip">Explore <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="home-format home-format--tote">
+        <div class="home-format-art">
+          <img src="../assets/photo_format/minitote.png" width="1402" height="1122"
+            alt="A model holding a clear mini tote printed with four portraits" loading="lazy" decoding="async">
+        </div>
+        <div class="home-format-copy">
+          <h3>Mini<br>Tote.</h3>
+          <p>Your favourite memories, made to carry.</p>
+          <a href="productpage-minitote.html" aria-label="Explore Mini Tote">Explore <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="home-format home-format--4r">
+        <div class="home-format-art">
+          <img src="../assets/photo_format/4r.png" width="1402" height="1122"
+            alt="A model in glasses holding a 4R portrait print" loading="lazy" decoding="async">
+        </div>
+        <div class="home-format-copy">
+          <h3>4R.</h3>
+          <p>One moment. A timeless keepsake.</p>
+          <a href="productpage-4r.html" aria-label="Explore 4R Prints">Explore <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </section>
+    <section class="home-follow" aria-labelledby="home-follow-title">
+      <div class="home-follow-art" aria-hidden="true">
+        <span class="home-follow-film home-follow-film--left"></span>
+        <span class="home-follow-film home-follow-film--right"></span>
+        <span class="home-follow-film home-follow-film--bottom"></span>
+        <span class="home-follow-panel home-follow-panel--left"></span>
+        <span class="home-follow-panel home-follow-panel--back"></span>
+        <span class="home-follow-panel home-follow-panel--front"></span>
+        <span class="home-follow-panel home-follow-panel--corner"></span>
+      </div>
+      <div class="home-follow-intro">
+        <p class="home-follow-kicker">There’s always something new</p>
+        <div class="home-follow-display">
+          <h2 id="home-follow-title">Stay in the<br>frame.</h2>
+          <span class="home-follow-rays" aria-hidden="true"></span>
+        </div>
+        <p class="home-follow-description">From special programs to limited&#8209;edition holiday frames, there’s always something exciting happening at MARVIN.<br>Follow us and don’t miss a moment.</p>
+      </div>
+      <ul class="home-follow-links" aria-label="Follow MARVIN Studio">
+        <li>
+          <a href="https://www.instagram.com/marvinstudio_id/" target="_blank" rel="noopener">
+            <span class="home-follow-icon"><img src="../assets/social/instagram.svg" width="96" height="96" alt="" loading="lazy" decoding="async"></span>
+            <span class="home-follow-profile"><strong>Instagram</strong><span>@marvinstudio_id</span></span>
+            <span class="home-follow-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.tiktok.com/@marvinstudio.id" target="_blank" rel="noopener">
+            <span class="home-follow-icon"><img src="../assets/social/tiktok.svg" width="96" height="96" alt="" loading="lazy" decoding="async"></span>
+            <span class="home-follow-profile"><strong>TikTok</strong><span>@marvinstudio.id</span></span>
+            <span class="home-follow-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.threads.com/@marvinstudio_id" target="_blank" rel="noopener">
+            <span class="home-follow-icon"><img src="../assets/social/threads.svg" width="96" height="96" alt="" loading="lazy" decoding="async"></span>
+            <span class="home-follow-profile"><strong>Threads</strong><span>@marvinstudio_id</span></span>
+            <span class="home-follow-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+      <ul class="home-follow-benefits">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v4H3zM5 14v8h14v-8m-7-4v12m0-12C8 10 5 8 6 5c1-3 5-1 6 5Zm0 0c4 0 7-2 6-5-1-3-5-1-6 5Z"/></svg>
+          <span>Special<br>programs</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4c.9 4.7 3.3 7.1 8 8-4.7.9-7.1 3.3-8 8-.9-4.7-3.3-7.1-8-8 4.7-.9 7.1-3.3 8-8Zm9-2v5m-2.5-2.5h5M20 16v5m-2.5-2.5h5"/></svg>
+          <span>Seasonal<br>frames</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 5.5a5.2 5.2 0 0 0-8.6.7 5.2 5.2 0 0 0-8.6-.7c-4 4.4 1.6 10 8.6 15 7-5 12.6-10.6 8.6-15Z"/></svg>
+          <span>Exclusive<br>updates</span>
+        </li>
+      </ul>
     </section>
   </main>
-
-  <marvin-footer id="contact"></marvin-footer>
-
-  <dialog class="photo-dialog" aria-labelledby="ikea-event-title">
-    <form class="photo-dialog-close" method="dialog">
-      <button type="submit" aria-label="Close event gallery" autofocus>×</button>
-    </form>
-    <header class="photo-dialog-header">
-      <p class="photo-dialog-brand">MARVIN <em>Studio Jakarta</em></p>
-      <h2 id="ikea-event-title">IKEA <em>StreetScape</em><br>2026</h2>
-      <p class="photo-dialog-meta">Alam Sutera · MARVIN Studio Session 01</p>
-      <p class="photo-dialog-description">Great cars, good company, and plenty of moments worth printing. Thanks for having us at StreetScape and to everyone who stopped by the MARVIN booth. See you at the next meet!</p>
-    </header>
-    <div class="photo-dialog-gallery"></div>
-  </dialog>
-
+  <marvin-footer id="contact" tabindex="-1"></marvin-footer>
+  <div class="home-cinema" role="dialog" aria-modal="true" aria-label="Event video" hidden>
+    <div class="home-cinema-backdrop"></div>
+    <div class="home-cinema-target">
+      <div class="home-cinema-plane">
+        <video class="home-cinema-video" preload="none" playsinline></video>
+      </div>
+    </div>
+    <p class="home-cinema-status" role="status"></p>
+    <button class="home-cinema-close" type="button" aria-label="Close video">×</button>
+  </div>
 </body>
 </html>

@@ -1,0 +1,96 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  :root[data-marvin-gallery]::view-transition {
+    background: #fff;
+  }
+
+  :root[data-marvin-gallery]::view-transition-group(root) {
+    z-index: 2;
+    animation: none;
+  }
+
+  :root[data-marvin-gallery]::view-transition-group(marvin-gallery) {
+    z-index: 1;
+    animation: none;
+  }
+
+  :root[data-marvin-gallery]::view-transition-old(root),
+  :root[data-marvin-gallery]::view-transition-new(root),
+  :root[data-marvin-gallery]::view-transition-new(marvin-gallery) {
+    animation-duration: var(--marvin-gallery-duration);
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+    transform-origin: center;
+  }
+
+  :root[data-marvin-gallery]::view-transition-old(root) {
+    animation-name: marvin-gallery-out;
+  }
+
+  :root[data-marvin-gallery]::view-transition-new(root) {
+    animation-name: marvin-gallery-in;
+  }
+
+  :root[data-marvin-gallery]::view-transition-new(marvin-gallery) {
+    animation-name: marvin-gallery-wall;
+  }
+
+  /* Keep the named layer paintable while its preview images decode. */
+  :root[data-marvin-gallery]:not([data-marvin-gallery-ready]) .marvin-gallery-card {
+    opacity: 0;
+  }
+}
+
+@keyframes marvin-gallery-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 round 0);
+    animation-timing-function: cubic-bezier(.36, .06, .20, 1);
+  }
+
+  23% {
+    opacity: 1;
+    transform: scale(var(--marvin-gallery-scale));
+    clip-path: var(--marvin-gallery-crop);
+    animation-timing-function: ease-in-out;
+  }
+
+  29%, 100% {
+    opacity: 0;
+    transform: scale(var(--marvin-gallery-scale));
+    clip-path: var(--marvin-gallery-crop);
+  }
+}
+
+@keyframes marvin-gallery-in {
+  0%, 68.5% {
+    opacity: 0;
+    transform: scale(var(--marvin-gallery-scale));
+    clip-path: var(--marvin-gallery-crop);
+    animation-timing-function: ease-in-out;
+  }
+
+  76% {
+    opacity: 1;
+    transform: scale(var(--marvin-gallery-scale));
+    clip-path: var(--marvin-gallery-crop);
+    animation-timing-function: cubic-bezier(.45, .02, .23, 1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 round 0);
+  }
+}
+
+@keyframes marvin-gallery-wall {
+  0%, 5% { opacity: 0; }
+  24%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}

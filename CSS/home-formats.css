@@ -1,0 +1,223 @@
+.home-formats {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  overflow: clip;
+  background: #fff;
+  color: #080808;
+}
+
+.home-formats > h2 {
+  position: absolute;
+  z-index: 2;
+  top: 3.8cqi;
+  left: 6.5%;
+  display: flex;
+  align-items: center;
+  gap: 2.6cqi;
+  margin: 0;
+  font-size: clamp(12px, 2.75cqi, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+.home-formats > h2::after {
+  width: 8cqi;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.home-format {
+  position: relative;
+  display: grid;
+  align-items: start;
+}
+
+.home-format--xl {
+  min-height: 88cqi;
+  --format-title-size: 16.8cqi;
+  --format-copy-top: 14cqi;
+  --format-art-width: 70%;
+  --format-art-right: -2%;
+  --format-art-top: 0;
+}
+
+.home-format--tote {
+  min-height: 66cqi;
+  --format-title-size: 14.5cqi;
+  --format-copy-top: 9cqi;
+  --format-copy-width: min(29.3cqi, clamp(108px, 26cqi, 310px));
+  --format-art-width: 80%;
+  --format-art-right: -13%;
+  --format-art-top: -6cqi;
+}
+
+.home-format--4r {
+  min-height: 57cqi;
+  --format-title-size: 17.8cqi;
+  --format-copy-top: 8cqi;
+  --format-art-width: 75%;
+  --format-art-right: -6%;
+  --format-art-top: -4cqi;
+}
+
+.home-format-copy {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  margin-inline-start: 6.5cqi;
+  padding-block: var(--format-copy-top) 5cqi;
+}
+
+.home-format-copy h3 {
+  position: relative;
+  width: fit-content;
+  margin: 0 0 .37em;
+  font: 900 clamp(36px, var(--format-title-size), 220px)/.84 Impact, "Arial Narrow", "Arial Black", sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  transform: rotate(-4.5deg) skewX(-10deg);
+  transform-origin: left bottom;
+}
+
+.home-format-copy h3::after {
+  position: absolute;
+  bottom: -.17em;
+  left: 3%;
+  width: 79%;
+  height: max(3px, .063em);
+  border-radius: 84% 56% 45% 38%;
+  background: #ffc600;
+  transform: rotate(-1.5deg);
+  content: "";
+}
+
+.home-format-copy p {
+  width: var(--format-copy-width, 29.3cqi);
+  margin: 0 0 clamp(11px, 3.2cqi, 35px);
+  font-size: clamp(12px, 2.55cqi, 29px);
+  line-height: 1.31;
+  letter-spacing: .015em;
+}
+
+.home-format-copy a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8em;
+  min-height: max(44px, 6.9cqi);
+  padding-inline: clamp(13px, 4cqi, 45px);
+  border: max(1px, .19cqi) solid currentColor;
+  border-radius: 100px;
+  background: #fff;
+  color: inherit;
+  font-size: clamp(12px, 2.55cqi, 29px);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-format-copy a span {
+  font-size: 1.24em;
+  line-height: 1;
+}
+
+.home-format-copy a:hover {
+  background: #ffd200;
+}
+
+.home-format-copy a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.home-format-art {
+  position: absolute;
+  inset: var(--format-art-top) var(--format-art-right) 0 auto;
+  width: var(--format-art-width);
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  pointer-events: none;
+}
+
+.home-format--4r .home-format-art {
+  clip-path: none;
+}
+
+.home-format-art::before {
+  position: absolute;
+  inset: 27% 1% 0 0;
+  background: linear-gradient(135deg, #fff4cd 26%, #ffdf7d 100%);
+  clip-path: polygon(21% 48%, 100% 0, 86% 100%, 0 100%);
+  content: "";
+}
+
+.home-format--tote .home-format-art::before {
+  inset: 28% 15% 0 3%;
+  background: linear-gradient(145deg, #fff9e8 20%, #ffebaf 100%);
+}
+
+.home-format--4r .home-format-art::before {
+  inset: 36% 6% 0 6%;
+}
+
+.home-format-art img {
+  position: absolute;
+  bottom: -2cqi;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-format--xl .home-format-art img {
+  top: 0;
+  bottom: auto;
+  left: 4cqi;
+}
+
+.home-format--tote .home-format-art img {
+  bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .home-format--xl {
+    --format-title-size: 19.2cqi;
+    --format-copy-width: calc(146px + (100cqi - 375px) * .39);
+  }
+
+  .home-format--tote {
+    --format-title-size: 17.6cqi;
+    --format-copy-top: calc(28px + (100cqi - 375px) * .075);
+    --format-copy-width: min(32cqi, calc(120px + (100cqi - 375px) * .4));
+    --format-art-width: calc(80% - max(0px, (375px - 100cqi) * .08));
+  }
+
+  .home-format--4r {
+    --format-title-size: 20.224cqi;
+    --format-copy-width: calc(142px + (100cqi - 375px) * .38);
+  }
+
+  .home-format-copy {
+    padding-block-end: clamp(12px, calc(14px + (100cqi - 375px) * .037), 18px);
+  }
+
+  .home-format-copy h3::after {
+    height: var(--home-master-underline, 4px);
+  }
+
+  .home-format-copy p {
+    margin-bottom: clamp(11px, 3.2cqi, 16px);
+    font-size: var(--home-master-copy, 14px);
+    text-wrap: balance;
+  }
+
+  .home-format-copy a {
+    font-size: var(--home-master-button, 13px);
+  }
+
+  .home-format--xl .home-format-art img {
+    left: 7.2cqi;
+  }
+}
