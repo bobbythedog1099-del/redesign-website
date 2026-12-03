@@ -47,21 +47,50 @@
     rotor.className = "marvin-gallery-rotor";
     element.append(rotor);
 
+    const cards = [];
     for (let slot = Math.min(0, travel) - neighbours; slot <= Math.max(0, travel) + neighbours; slot++) {
       const card = document.createElement("div");
+      const bearing = -slot * slotAngle;
       const image = new Image();
       image.src = previews[wrap(startIndex + slot, count)];
       image.alt = "";
       image.draggable = false;
       card.className = "marvin-gallery-card";
-      card.style.setProperty("--gallery-card-angle", `${-slot * slotAngle}deg`);
+      card.style.setProperty("--gallery-card-angle", `${bearing}deg`);
+      card.style.height = `${cardHeight}px`;
       card.append(image);
       rotor.append(card);
+      cards.push({ card, bearing });
     }
 
     let animation;
+    let lastTurn;
+
+    function seek(elapsed) {
+      animation?.cancel();
+      animation = undefined;
+      const progress = Math.max(0, Math.min(1, (elapsed - rotationStart) / (rotationEnd - rotationStart)));
+      const turn = travel * slotAngle * progress * progress * (3 - 2 * progress);
+      if (turn === lastTurn) return;
+      lastTurn = turn;
+
+      // Older WebKit can project the same shared turn with ordinary 3D transforms.
+      for (const { card, bearing } of cards) {
+        const angle = bearing + turn;
+        const opacity = Math.max(0, Math.min(1, (Math.cos(angle * radians) - .23) * 30));
+        card.style.transform = `perspective(${perspective}px) translateZ(${radius}px) rotateY(${angle}deg) translateZ(${-radius}px)`;
+        card.style.opacity = opacity;
+      }
+    }
 
     function play(startTime = document.timeline.currentTime) {
+      if (lastTurn !== undefined) {
+        for (const { card } of cards) {
+          card.style.removeProperty("transform");
+          card.style.removeProperty("opacity");
+        }
+        lastTurn = undefined;
+      }
       // Every bearing uses the same angle. Precompose the projection onto each
       // card so it remains 3D when a browser flattens the wall into a snapshot.
       const aligned = `${travel * slotAngle}deg`;
@@ -80,7 +109,7 @@
       element.remove();
     }
 
-    return { element, cardWidth, cardHeight, cornerRadius, play, cancel };
+    return { element, cardWidth, cardHeight, cornerRadius, play, seek, cancel };
   }
 
   window.MarvinGalleryScene = { create };

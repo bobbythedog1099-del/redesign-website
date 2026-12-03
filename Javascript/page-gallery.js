@@ -1,11 +1,17 @@
 (() => {
-  if (!("onpageswap" in window) || !("onpagereveal" in window) || !window.MarvinGalleryScene ||
-      !window.CSS?.registerProperty || !CSS.supports("opacity", "calc(cos(0deg))")) return;
+  if (!window.MarvinGalleryScene) return;
+
+  // Prefer the DOM gallery on iOS, where the browser can skip or drop a live snapshot.
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const nativeGallery = !ios && "onpageswap" in window && "onpagereveal" in window &&
+    window.CSS?.registerProperty && CSS.supports("opacity", "calc(cos(0deg))");
 
   const duration = 1650;
   const rotationStart = 480;
   const rotationEnd = 1130;
   const intentLifetime = 5000;
+  const arrivalLifetime = 15000;
   const historyKey = "marvin:gallery-navigation";
   const root = document.documentElement;
   const site = new URL("../", document.currentScript.src);
@@ -53,7 +59,7 @@
       const image = new Image();
       image.fetchPriority = "low";
       image.src = source;
-      image.decode().catch(() => {});
+      image.decode?.().catch(() => {});
       return image;
     });
   }
@@ -85,23 +91,32 @@
     const destination = linkDestination(event);
     if (!destination) return;
     warmPreviews();
-    // Let the browser follow the link and capture the current viewport at its current scroll position.
-    pending = { ...destination, started: performance.now() };
+    armNavigation(destination);
+    if (!nativeGallery && pending?.stored) {
+      event.preventDefault();
+      leaveWithFade(destination.href);
+    }
   });
+
+  function armNavigation(intent) {
+    const started = performance.now();
+    let stored = false;
+    try {
+      sessionStorage.setItem(historyKey, JSON.stringify({ ...intent, native: Boolean(nativeGallery), expires: Date.now() + arrivalLifetime }));
+      stored = true;
+    } catch {
+      // Storage policies must never prevent a normal link from opening.
+    }
+    pending = { ...intent, started, stored };
+  }
 
   window.addEventListener("pageswap", event => {
     const intent = pending;
     pending = undefined;
     if (!event.viewTransition) return;
     const activated = event.activation;
-    if (!intent || motion.matches || active || performance.now() - intent.started > intentLifetime ||
+    if (!nativeGallery || !intent?.stored || motion.matches || active || performance.now() - intent.started > intentLifetime ||
         (activated && (activated.navigationType === "traverse" || activated.entry?.url !== intent.href))) {
-      event.viewTransition.skipTransition();
-      return;
-    }
-    try {
-      sessionStorage.setItem(historyKey, JSON.stringify({ from: intent.from, to: intent.to, href: intent.href, expires: Date.now() + intentLifetime }));
-    } catch {
       event.viewTransition.skipTransition();
     }
   });
@@ -110,10 +125,121 @@
     try {
       const value = sessionStorage.getItem(historyKey);
       sessionStorage.removeItem(historyKey);
-      return JSON.parse(value);
+      const intent = JSON.parse(value);
+      if (motion.matches || performance.getEntriesByType("navigation")[0]?.type === "back_forward" ||
+          !intent || intent.href !== location.href || intent.expires < Date.now() ||
+          !previews[intent.from] || intent.to !== routeIndex(location)) return null;
+      return intent;
     } catch {
       return null;
     }
+  }
+
+  function leaveWithFade(href) {
+    const veil = document.createElement("div");
+    veil.className = "marvin-gallery-exit";
+    veil.setAttribute("aria-hidden", "true");
+    root.append(veil);
+    const timer = setTimeout(() => location.assign(href), 140);
+    active = continueNavigation => {
+      clearTimeout(timer);
+      veil.remove();
+      active = undefined;
+      if (continueNavigation) location.assign(href);
+    };
+  }
+
+  function showCompatibility(intent, mount) {
+    if (motion.matches || document.hidden || active) {
+      mount?.();
+      return;
+    }
+
+    const scene = window.MarvinGalleryScene.create({
+      previews, startIndex: intent.from, endIndex: intent.to, width: innerWidth, height: innerHeight,
+      duration, rotationStart, rotationEnd,
+    });
+    const bridge = document.createElement("div");
+    bridge.className = "marvin-gallery-bridge";
+    bridge.setAttribute("aria-hidden", "true");
+    bridge.append(scene.element);
+    let frame;
+    let deadline;
+    let previousFrame;
+    let elapsed = 0;
+    let revealStart;
+    let viewportReady = false;
+    let mounted = false;
+
+    function mountOnce() {
+      if (!mounted && mount) {
+        mounted = true;
+        return mount();
+      }
+    }
+
+    function cancel(completeMount) {
+      if (active !== cancel) return;
+      clearTimeout(deadline);
+      cancelAnimationFrame(frame);
+      scene.cancel();
+      bridge.remove();
+      active = undefined;
+      if (completeMount) mountOnce();
+    }
+
+    function useFade() {
+      if (active !== cancel) return;
+      cancel(true);
+      if (motion.matches || document.hidden) return;
+      const veil = document.createElement("div");
+      veil.className = "marvin-gallery-reveal";
+      veil.setAttribute("aria-hidden", "true");
+      root.append(veil);
+      const timer = setTimeout(() => { veil.remove(); active = undefined; }, 220);
+      active = () => { clearTimeout(timer); veil.remove(); active = undefined; };
+    }
+
+    function waitForViewport(pageReady) {
+      Promise.resolve(pageReady).then(prepareViewport).then(() => { viewportReady = true; }, () => {});
+    }
+
+    function tick(now) {
+      if (active !== cancel) return;
+      // A slow first paint should not jump directly past the turn on a phone.
+      elapsed += Math.min(100, now - (previousFrame ?? now));
+      previousFrame = now;
+      const time = elapsed + (mount ? 0 : rotationStart);
+      if (mount && !mounted && time >= rotationStart) {
+        const pageReady = mountOnce();
+        if (!pageReady) {
+          cancel();
+          return;
+        }
+        waitForViewport(pageReady);
+      }
+
+      if (time >= rotationEnd && (viewportReady || time >= rotationEnd + 500)) revealStart ??= elapsed;
+      const fadeIn = Math.min(1, elapsed / (mount ? 380 : 145));
+      const fadeOut = Math.max(0, 1 - (elapsed - (revealStart ?? elapsed)) / (duration - rotationEnd));
+      bridge.style.opacity = Math.min(fadeIn, fadeOut);
+      scene.seek(time);
+      if (fadeOut > 0) frame = requestAnimationFrame(tick);
+      else cancel(true);
+    }
+
+    active = cancel;
+    // Wait offscreen so a slow or unavailable image cannot leave the viewport covered.
+    deadline = setTimeout(useFade, 1050);
+    Promise.all(Array.from(scene.element.querySelectorAll("img"), image => image.decode())).then(() => {
+      if (active !== cancel) return;
+      clearTimeout(deadline);
+      scene.seek(mount ? 0 : rotationStart);
+      root.append(bridge);
+      if (!mount) waitForViewport();
+      deadline = setTimeout(() => cancel(true), 3500);
+      frame = requestAnimationFrame(tick);
+    }, useFade);
   }
 
   function prepareViewport() {
@@ -199,37 +325,55 @@
     transition.finished.then(cleanUp, cleanUp);
   }
 
-  window.addEventListener("pagereveal", event => {
-    const intent = takeIntent();
-    const transition = event.viewTransition;
-    if (!transition) return;
+  let arrival = takeIntent();
 
-    if (!intent || motion.matches || intent.href !== location.href || intent.expires < Date.now() ||
-        !previews[intent.from] || intent.to !== routeIndex(location) || !document.body) {
-      transition.skipTransition();
-      return;
+  function reveal(transition) {
+    const intent = arrival;
+    arrival = null;
+    if (intent?.native && nativeGallery && transition && !motion.matches && document.body) {
+      playGallery(transition, intent);
+    } else {
+      transition?.skipTransition();
+      if (intent) {
+        if (document.body) showCompatibility(intent);
+        else document.addEventListener("DOMContentLoaded", () => showCompatibility(intent), { once: true });
+      }
     }
+  }
 
-    playGallery(transition, intent);
-  });
+  window.addEventListener("pagereveal", event => reveal(event.viewTransition));
+  if (arrival) {
+    document.addEventListener("DOMContentLoaded", () => {
+      // Give native pagereveal the first frame. Some WebKit versions never dispatch it.
+      requestAnimationFrame(() => { if (arrival) reveal(); });
+    }, { once: true });
+  }
 
   function navigate(href) {
     const intent = !motion.matches && navigationIntent(href);
     if (intent) {
       warmPreviews();
-      pending = { ...intent, started: performance.now() };
+      armNavigation(intent);
+      if (!nativeGallery && pending.stored && !active) {
+        leaveWithFade(href);
+        return;
+      }
     }
     location.assign(href);
   }
 
   function replacePage(href, mount) {
     const intent = !motion.matches && !document.hidden && navigationIntent(href);
-    if (!intent || !document.startViewTransition) {
+    if (!intent) {
       mount();
       return;
     }
 
     warmPreviews();
+    if (!nativeGallery || !document.startViewTransition) {
+      showCompatibility(intent, mount);
+      return;
+    }
     // Capture the finished hold pose before replacing the intro with the homepage.
     let transition;
     try {
@@ -239,7 +383,7 @@
         else transition.skipTransition();
       });
     } catch {
-      mount();
+      showCompatibility(intent, mount);
       return;
     }
 
@@ -258,5 +402,5 @@
     active?.();
   });
   window.addEventListener("pageshow", () => { pending = undefined; });
-  motion.addEventListener?.("change", event => { if (event.matches) active?.(); });
+  motion.addEventListener?.("change", event => { if (event.matches) active?.(true); });
 })();

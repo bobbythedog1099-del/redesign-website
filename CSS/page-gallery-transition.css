@@ -1,3 +1,35 @@
+.marvin-gallery-bridge,
+.marvin-gallery-exit,
+.marvin-gallery-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #fffdf8;
+}
+
+.marvin-gallery-bridge {
+  opacity: 0;
+}
+
+.marvin-gallery-exit {
+  animation: marvin-gallery-exit 140ms ease-out both;
+}
+
+.marvin-gallery-reveal {
+  pointer-events: none;
+  animation: marvin-gallery-reveal 220ms ease-out both;
+}
+
+@keyframes marvin-gallery-exit {
+  from { opacity: 0; }
+  to { opacity: .5; }
+}
+
+@keyframes marvin-gallery-reveal {
+  from { opacity: .65; }
+  to { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
