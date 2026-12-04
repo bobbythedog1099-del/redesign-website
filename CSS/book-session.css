@@ -1,4 +1,4 @@
-*{box-sizing:border-box}
+  *{box-sizing:border-box}
 :root{--white:#fff;--cream:#faf8f2;--yellow:#f5e6a8;--ink:#20201f;--muted:#66645f;--line:#e9e7e1}
 html{scroll-behavior:smooth}
 body{margin:0;background:white;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
